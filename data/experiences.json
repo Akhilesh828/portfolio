@@ -1,108 +1,80 @@
-[{
+[
+  {
     "company": "Tata Consultancy Services",
-
     "role": "Snowflake Developer | US Healthcare Domain",
-
     "tech": [
-        "Snowflake",
-        "AWS",
-        "Amazon S3",
-        "AWS DMS",
-        "Snowpipe",
-        "Oracel Toad"
+      "Snowflake",
+      "Oracle SQL",
+      "AWS DMS",
+      "Amazon S3",
+      "COPY INTO",
+      "Redshift Spectrum"
     ],
-
     "duration": "Dec 2023 – Oct 2024",
-
     "side": "left",
-
     "points": [
-        {
-            "title": "🚀 Enterprise Data Migration",
-            "desc": "Migrated 500+ Oracle tables and 100+ views into Snowflake using AWS DMS, Amazon S3, and Snowflake COPY operations."
-        },
-
-        {
-            "title": "📊 Data Validation & Reconciliation",
-            "desc": "Implemented cross-platform validation frameworks using Redshift Spectrum to ensure enterprise-scale data consistency and accuracy."
-        },
-
-        {
-            "title": "🌐 Complex Data Handling",
-            "desc": "Resolved multilingual encoding and delimiter-related issues involving Japanese, UTF-8, and special character datasets."
-        },
-
-        {
-            "title": "⚡ Snowflake Optimization",
-            "desc": "Optimized Snowflake file formats, warehouse configurations, query performance, and ingestion workflows for large datasets."
-        },
-
-        {
-            "title": "🔄 Semi-Structured & Real-Time Processing",
-            "desc": "Built JSON ingestion and Snowpipe-based real-time ingestion pipelines using VARIANT data types and schema inference."
-        }
+      {
+        "title": "🚀 Oracle-to-Snowflake Migration (HLDS)",
+        "desc": "Migrated 500+ Oracle tables and 100+ views into Snowflake using AWS DMS, Amazon S3, and Snowflake COPY INTO workflows."
+      },
+      {
+        "title": "📊 Data Validation & Reconciliation",
+        "desc": "Performed cross-platform data validation and reconciliation, including Redshift Spectrum-based checks, to verify migrated datasets."
+      },
+      {
+        "title": "🌐 Complex Data Handling",
+        "desc": "Resolved multilingual encoding, delimiter, and special-character issues across enterprise healthcare datasets."
+      },
+      {
+        "title": "⚡ Snowflake Ingestion Optimization",
+        "desc": "Worked on Snowflake file formats, loading strategies, warehouse configurations, and query-performance improvements."
+      },
+      {
+        "title": "🔄 Semi-Structured Data Processing",
+        "desc": "Worked with JSON data ingestion and Snowflake semi-structured data capabilities, including VARIANT and Snowpipe-based ingestion patterns."
+      }
     ]
-},
-{
+  },
+  {
     "company": "Tata Consultancy Services",
-
     "role": "Data Engineer | US Retail & Analytics Domain",
-
     "tech": [
-        "Snowflake",
-        "Azure",
-        "Azure Data Factory",
-        "Databricks",
-        "Snowpipe",
-        "Streams & Tasks",
-        "SQL",
-        "Python"
+      "Snowflake",
+      "Azure",
+      "Azure Data Factory",
+      "Databricks",
+      "SQL",
+      "Python",
+      "Snowpipe",
+      "Streams & Tasks"
     ],
-
     "duration": "Oct 2024 – Present",
-
     "side": "right",
-
     "points": [
-        {
-            "title": "🚀 Enterprise Data Engineering",
-            "desc": "Built and supported Azure Data Factory pipelines for large-scale data ingestion, orchestration, and transformation workflows across Azure and Snowflake environments."
-        },
-
-        {
-            "title": "🏗️ Medallion Data Architecture",
-            "desc": "Designed Bronze–Silver–Gold data layers in Snowflake for scalable processing, structured transformations, and analytics-ready business datasets."
-        },
-
-        {
-            "title": "📊 Healthcare & Business Analytics",
-            "desc": "Integrated patient, clinical, insurance, engagement, customer, and campaign datasets into centralized Snowflake analytical models."
-        },
-
-        {
-            "title": "⚡ CDC & Real-Time Processing",
-            "desc": "Developed metadata-driven CDC pipelines using Streams, Tasks, MERGE operations, and Snowpipe-based ingestion frameworks."
-        },
-
-        {
-            "title": "🎯 Campaign Intelligence Platform",
-            "desc": "Built ingestion and harmonization pipelines for campaign, customer, and sales datasets to support KPI reporting and audience analytics workflows."
-        },
-
-        {
-            "title": "🛠️ Production Support & Reliability",
-            "desc": "Supported production pipelines through troubleshooting, data validation, recovery operations, monitoring, and workflow stabilization activities."
-        },
-
-        {
-            "title": "📈 Analytics & Data Modeling",
-            "desc": "Developed analytical data models and reporting layers to support campaign measurement, business reporting, and enterprise analytics use cases."
-        },
-
-        {
-            "title": "🤝 Documentation & Knowledge Transfer",
-            "desc": "Created operational SOP/DOU documentation and delivered reverse KT sessions during project transition and support activities."
-        }
+      {
+        "title": "🏥 Health & Wellness Platform Modernization",
+        "desc": "Contributed to healthcare data-platform modernization using Snowflake Medallion patterns, Azure Data Factory, ADLS Gen2, Event Grid, Snowpipe, Streams, Tasks, and SQL-based transformations."
+      },
+      {
+        "title": "🎯 DART Platform Migration",
+        "desc": "Worked in the context of the Bullseye-to-DART platform migration, reviewing platform dependencies, data workflows, and related validation activities."
+      },
+      {
+        "title": "🛒 Stratum Retail Analytics",
+        "desc": "Worked within the Stratum ecosystem and developed understanding of Snowflake transaction fact models, dimensional modelling, SCD Type 2 dimensions, and clustering concepts for high-volume retail analytics."
+      },
+      {
+        "title": "🔄 Data Processing & Validation",
+        "desc": "Worked with incremental and batch-processing patterns, SQL transformations, data-quality checks, reconciliation, and controlled reprocessing across enterprise data workflows."
+      },
+      {
+        "title": "🛠️ Production Support & Reliability",
+        "desc": "Supported production data workflows through issue investigation, SQL analysis, pipeline-status checks, data validation, reruns, and operational troubleshooting."
+      },
+      {
+        "title": "📘 Documentation & Knowledge Sharing",
+        "desc": "Maintained technical and operational notes to understand end-to-end data flows, platform dependencies, processing patterns, and recovery procedures."
+      }
     ]
-}
+  }
 ]

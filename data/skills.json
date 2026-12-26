@@ -1,10 +1,11 @@
 [
   {
-    "title": "☁️ Cloud Platforms",
+    "title": "☁️ Cloud Platforms & Storage",
     "tags": [
-      "Azure",
-      "AWS"
-
+      "Microsoft Azure",
+      "AWS",
+      "Azure Data Lake Storage Gen2",
+      "Amazon S3"
     ]
   },
   {
@@ -13,20 +14,34 @@
       "Snowflake",
       "Snowpipe",
       "Streams & Tasks",
+      "Dynamic Tables",
       "RBAC",
-      "Data Warehousing",
-      "Dimensional Modeling"
+      "Time Travel",
+      "COPY INTO",
+      "Data Warehousing"
     ]
   },
   {
-    "title": "⚙️ Data Engineering",
+    "title": "⚙️ Data Engineering & Orchestration",
     "tags": [
+      "Azure Data Factory",
+      "Databricks",
       "ETL/ELT Pipelines",
       "CDC Pipelines",
-      "Databricks",
       "Metadata-Driven Pipelines",
-      "Data Validation",
+      "Event-Driven Ingestion",
       "Pipeline Orchestration"
+    ]
+  },
+  {
+    "title": "🧱 Data Modelling & Quality",
+    "tags": [
+      "Dimensional Modelling",
+      "Star Schema",
+      "SCD Type 1 & Type 2",
+      "Data Validation",
+      "Data Reconciliation",
+      "Query Optimization"
     ]
   },
   {
@@ -34,18 +49,18 @@
     "tags": [
       "SQL",
       "Python",
-      "JavaScript",
-      "Java"
+      "PySpark"
     ]
   },
   {
-    "title": "📊 Analytics & Enterprise Systems",
+    "title": "📊 Analytics & Enterprise Platforms",
     "tags": [
-      "Campaign Analytics",
+      "Retail Analytics",
+      "Campaign Data",
+      "Healthcare Data Platforms",
       "KPI Reporting",
       "Production Support",
-      "Data Migration",
-      "Business Reporting"
+      "Data Migration"
     ]
   }
 ]

@@ -1,282 +1,246 @@
-[{
-        "id": "oracle-snowflake",
-
-        "title": "Enterprise Oracle-to-Snowflake Migration (HLDS)",
-
-        "desc": "Designed and implemented an enterprise-scale data migration platform to migrate legacy Oracle datasets into Snowflake using AWS-based ingestion and validation frameworks. Focused on scalability, data quality, and optimized warehouse performance for large-volume enterprise datasets.",
-
-        "highlights": [
-            "Migrated 500+ enterprise tables and 100+ views into Snowflake",
-            "Built automated ingestion workflows using AWS DMS, Amazon S3, and Snowflake COPY operations",
-            "Handled multilingual encoding and delimiter-related issues across enterprise datasets",
-            "Implemented cross-platform validation and reconciliation using Redshift Spectrum",
-            "Optimized Snowflake loading strategies, file formats, and warehouse performance"
-        ],
-
-        "impact": {
-            "scale": "500+ tables and 100+ views",
-            "accuracy": "99.9% validation accuracy",
-            "volume": "Millions of enterprise records",
-            "performance": "Optimized ingestion throughput and query performance"
-        },
-
-        "architecture": {
-            "flow": [
-                "Oracle",
-                "AWS DMS",
-                "Amazon S3",
-                "Snowflake"
-            ],
-            "description": "Enterprise data extracted from Oracle using AWS DMS was staged in Amazon S3, loaded into Snowflake using COPY INTO operations, and validated using Redshift Spectrum-based reconciliation workflows."
-        },
-
-        "tech": [
-            "Snowflake",
-            "AWS DMS",
-            "Amazon S3",
-            "Oracle SQL"
-        ],
-
-        "features": [
-            "Enterprise-scale Oracle to Snowflake migration framework",
-            "Automated bulk ingestion using Snowflake COPY INTO",
-            "Schema mapping and transformation validation",
-            "Cross-system reconciliation and data quality validation",
-            "Encoding-aware ingestion framework for multilingual datasets"
-        ],
-
-        "challenges": [
-            "Handling mixed multilingual character encoding and special symbols",
-            "Managing validation across large-scale enterprise datasets",
-            "Maintaining deployment consistency across Dev, Stage, and Prod environments"
-        ],
-
-        "solutions": [
-            "Created optimized Snowflake file formats for different encoding scenarios",
-            "Implemented reconciliation logic using validation joins and comparison frameworks",
-            "Standardized deployment and migration workflows across environments"
-        ],
-
-        "image": "Oracle_to_snowflake",
-
-        "category": [
-            "snowflake",
-            "aws",
-            "etl"
-        ]
+[
+  {
+    "id": "oracle-snowflake",
+    "title": "Enterprise Oracle-to-Snowflake Migration (HLDS)",
+    "desc": "Migrated enterprise healthcare data from legacy Oracle systems to Snowflake for an enterprise healthcare programme. The work focused on reliable bulk ingestion, data validation, reconciliation, and resolving complex source-data formatting issues.",
+    "highlights": [
+      "Migrated 500+ Oracle tables and 100+ views into Snowflake",
+      "Implemented ingestion workflows using AWS DMS, Amazon S3, and Snowflake COPY INTO",
+      "Resolved multilingual character-encoding, delimiter, and special-character issues",
+      "Performed cross-platform data validation and reconciliation, including Redshift Spectrum-based checks",
+      "Optimized Snowflake file formats, loading patterns, and warehouse usage"
+    ],
+    "impact": {
+      "scale": "500+ tables and 100+ views",
+      "accuracy": "Data validation and reconciliation",
+      "volume": "Large-scale enterprise healthcare datasets",
+      "performance": "Improved migration and ingestion efficiency"
     },
-
-
-    {
-        "id": "health-wellness-data-integration",
-
-        "title": "Enterprise Healthcare Analytics Platform (H&Wv2)",
-
-        "desc": "Designed and developed an enterprise-scale healthcare analytics platform using Snowflake and Azure to process patient, clinical, insurance, pharmacy, and engagement datasets through scalable Medallion-based data pipelines.",
-
-        "highlights": [
-            "Designed Medallion architecture (Bronze, Silver, Gold) for enterprise healthcare analytics",
-            "Integrated patient, clinical, pharmacy, insurance, and engagement datasets into centralized Snowflake models",
-            "Built real-time ingestion pipelines using Snowpipe with Event Grid and Queue-based triggers",
-            "Implemented CDC processing using Streams, Tasks, and MERGE operations",
-            "Developed analytics-ready dimensional models for reporting and business insights"
-        ],
-
-        "impact": {
-            "scale": "Enterprise multi-domain healthcare analytics platform",
-            "accuracy": "Improved patient-level data consistency and unification",
-            "volume": "Processed large-scale structured and semi-structured healthcare datasets",
-            "performance": "Enabled near real-time ingestion and automated pipeline orchestration"
-        },
-
-        "architecture": {
-            "flow": [
-                "Source Systems",
-                "Azure Data Lake (ADLS Gen2)",
-                "Event Grid + Queue",
-                "Snowpipe (Auto Ingest)",
-                "Snowflake (Bronze → Silver → Gold)",
-                "Analytics & Reporting Layer"
-            ],
-            "description": "Healthcare and wellness datasets were ingested into Azure Data Lake, processed through event-driven Snowpipe ingestion pipelines, transformed across Bronze, Silver, and Gold layers in Snowflake, and exposed for enterprise analytics and reporting."
-        },
-
-        "tech": [
-            "Snowflake",
-            "Azure Data Lake (ADLS Gen2)",
-            "Azure Event Grid",
-            "Azure Queue Storage",
-            "Snowpipe",
-            "Streams & Tasks",
-            "SQL",
-            "JavaScript"
-        ],
-
-        "features": [
-            "End-to-end healthcare analytics and ingestion platform",
-            "Medallion architecture for scalable data transformation",
-            "Event-driven Snowpipe ingestion framework",
-            "CDC and incremental processing using Streams and Tasks",
-            "Audit, monitoring, and reconciliation frameworks",
-            "Metadata-driven ingestion and orchestration workflows"
-        ],
-
-        "challenges": [
-            "Integrating heterogeneous healthcare datasets from multiple business domains",
-            "Handling continuous ingestion and near real-time processing requirements",
-            "Maintaining historical tracking and data consistency across patient-level datasets",
-            "Ensuring observability and monitoring across distributed ingestion pipelines"
-        ],
-
-        "solutions": [
-            "Implemented Medallion architecture to separate raw, transformed, and business-ready datasets",
-            "Enabled event-driven ingestion using Snowpipe with Azure Event Grid integration",
-            "Designed scalable CDC pipelines using Streams, Tasks, and MERGE logic",
-            "Built audit and monitoring frameworks for end-to-end pipeline visibility"
-        ],
-
-        "image": "snowpipe",
-
-        "category": [
-            "azure",
-            "snowflake"
-        ]
+    "architecture": {
+      "flow": [
+        "Oracle",
+        "AWS DMS",
+        "Amazon S3",
+        "Snowflake"
+      ],
+      "description": "Data was extracted from Oracle using AWS DMS, staged in Amazon S3, loaded into Snowflake with COPY INTO, and checked through reconciliation and validation workflows."
     },
-    {
-        "id": "campaign-data-integration-platform",
-
-        "title": "Enterprise Campaign Intelligence Platform (BDM)",
-
-        "desc": "Designed and supported an enterprise-scale campaign intelligence platform using Snowflake and Azure-based data pipelines for audience processing, campaign execution, KPI reporting, and analytics workflows.",
-
-        "highlights": [
-            "Built metadata-driven pipelines for campaign ingestion, transformation, and analytics processing",
-            "Integrated campaign, customer, audience, and sales datasets into centralized Snowflake analytical models",
-            "Implemented CDC pipelines using Streams, Tasks, and MERGE operations for incremental processing",
-            "Developed KPI reporting workflows for campaign measurement, customer engagement, and ROI analysis",
-            "Automated ingestion, orchestration, and transformation workflows for large-scale enterprise datasets"
-        ],
-
-        "impact": {
-            "scale": "Enterprise retail campaign analytics ecosystem",
-            "accuracy": "Improved consistency across campaign and audience processing workflows",
-            "volume": "Processed high-volume campaign, customer, and engagement datasets",
-            "performance": "Enabled scalable automation and optimized analytical processing"
-        },
-
-        "architecture": {
-            "flow": [
-                "Source Systems",
-                "Azure Data Lake",
-                "ADF Pipelines",
-                "Databricks Processing",
-                "Snowflake (Bronze → Silver → Gold)",
-                "Campaign Analytics & Reporting Systems"
-            ],
-            "description": "Campaign, customer, and audience datasets were ingested into Azure Data Lake, processed using Azure Data Factory and Databricks, transformed across Medallion layers in Snowflake, and exposed to downstream analytics and reporting systems."
-        },
-
-        "tech": [
-            "Snowflake",
-            "Azure Data Factory",
-            "Azure Data Lake",
-            "Databricks",
-            "Snowpipe",
-            "Streams & Tasks",
-            "SQL",
-            "Python"
-        ],
-
-        "features": [
-            "End-to-end campaign analytics and audience processing platform",
-            "Metadata-driven ingestion and transformation workflows",
-            "Medallion architecture implementation in Snowflake",
-            "CDC and incremental processing using Streams and Tasks",
-            "Automated KPI reporting and campaign measurement workflows",
-            "Production-grade orchestration and monitoring frameworks"
-        ],
-
-        "challenges": [
-            "Handling complex audience processing and campaign lifecycle workflows",
-            "Ensuring consistency across multiple interconnected campaign systems",
-            "Managing high-volume datasets with strict analytical performance requirements",
-            "Maintaining pipeline stability and observability in production environments"
-        ],
-
-        "solutions": [
-            "Designed scalable Medallion-based Snowflake architecture for structured data processing",
-            "Implemented validation, harmonization, and deduplication frameworks for improved data quality",
-            "Enabled scalable CDC processing using Streams, Tasks, and MERGE logic",
-            "Built monitoring, retry, and failure-handling mechanisms for production reliability"
-        ],
-
-        "image": "campaign",
-
-        "category": [
-            "azure",
-            "snowflake"
-        ]
+    "tech": [
+      "Oracle SQL",
+      "AWS DMS",
+      "Amazon S3",
+      "Snowflake",
+      "COPY INTO",
+      "Redshift Spectrum"
+    ],
+    "features": [
+      "Enterprise Oracle-to-Snowflake migration",
+      "Automated bulk ingestion using AWS DMS, S3, and COPY INTO",
+      "Schema and data validation",
+      "Cross-platform reconciliation",
+      "Encoding-aware ingestion for multilingual datasets"
+    ],
+    "challenges": [
+      "Handling multilingual character encoding and special symbols",
+      "Validating large datasets across source and target platforms",
+      "Maintaining consistent migration workflows across environments"
+    ],
+    "solutions": [
+      "Applied appropriate Snowflake file-format and encoding configurations",
+      "Used reconciliation queries and comparison checks to validate migrated data",
+      "Standardized repeatable ingestion and migration steps"
+    ],
+    "image": "Oracle_to_snowflake",
+    "category": [
+      "snowflake",
+      "aws",
+      "etl"
+    ]
+  },
+  {
+    "id": "health-wellness-data-integration",
+    "title": "Health & Wellness (H&W) — Snowflake Platform Modernization",
+    "desc": "Contributed to the modernization of a healthcare analytics platform from a legacy Azure Databricks, Data Vault 2.0, and Synapse architecture toward Snowflake Medallion Architecture. The platform brings pharmacy, clinical, care-management, and related healthcare data into governed analytical layers.",
+    "highlights": [
+      "Worked with a multi-source healthcare platform covering pharmacy (EPRN), clinical (TLC/eClinicalWorks), and care-management (AssureCare MedCompass) data domains",
+      "Worked with Azure Data Factory and ADLS Gen2 ingestion patterns, including Event Grid notifications and Snowpipe auto-ingest into Snowflake",
+      "Used Snowflake Bronze, Silver, and Gold processing patterns with Streams, Tasks, and stored procedures for incremental transformations and historization",
+      "Worked with Silver-layer SCD Type 2 processing and downstream Gold dimensional models",
+      "Supported data validation and modernization workflows for a platform reporting analytical query times reduced from 25+ minutes to under 3 minutes"
+    ],
+    "impact": {
+      "scale": "Multi-source healthcare analytics platform spanning pharmacy, clinical, and care-management domains",
+      "accuracy": "Incremental processing, validation, and historized data patterns",
+      "volume": "Enterprise healthcare datasets from multiple operational systems",
+      "performance": "Platform-level modernization business case documented approximately $1.3M annual net savings; analytical query times improved from 25+ minutes to under 3 minutes"
     },
-
-    {
-        "id": "azure-data-pipeline",
-
-        "title": "Azure Data Engineering Pipeline",
-
-        "desc": "Designed scalable ETL pipelines using Azure Data Factory and Databricks to process and transform large datasets.",
-
-        "highlights": [
-            "Built scalable ETL pipelines using Azure services",
-            "Optimized data transformation workflows using Databricks",
-            "Handled large-scale datasets efficiently",
-            "Improved pipeline performance and reliability"
-        ],
-
-        "impact": {
-            "scale": "Large-scale data",
-            "accuracy": "High reliability",
-            "volume": "Enterprise datasets",
-            "performance": "Optimized transformations"
-        },
-
-        "architecture": {
-            "flow": [
-                "ADLS",
-                "ADF",
-                "Databricks (PySpark)",
-                "Snowflake"
-            ],
-            "description": "Data ingested from ADLS, processed using Azure Data Factory and Databricks, and loaded into Snowflake for analytics."
-        },
-
-        "tech": [
-            "Azure Data Factory",
-            "Databricks",
-            "ADLS",
-            "Snowflake",
-            "PySpark"
-        ],
-
-        "features": [
-            "End-to-end ETL pipeline orchestration",
-            "Data transformation using PySpark",
-            "Integration with Snowflake for analytics",
-            "Scalable and modular pipeline design"
-        ],
-
-        "challenges": [
-            "Handling large data volumes efficiently",
-            "Optimizing transformation performance",
-            "Ensuring pipeline reliability and monitoring"
-        ],
-
-        "solutions": [
-            "Used Databricks for distributed processing",
-            "Optimized ADF pipelines for performance",
-            "Implemented monitoring and error handling mechanisms"
-        ],
-
-        "image": "Azure_Data_Engineering_Tools",
-        "category": ["azure", "etl"]
-    }
+    "architecture": {
+      "flow": [
+        "Healthcare Source Systems",
+        "Azure Data Factory / ADLS Gen2",
+        "Azure Event Grid",
+        "Snowpipe Auto-Ingest",
+        "Snowflake Bronze",
+        "Streams / Tasks / Stored Procedures",
+        "Silver (SCD Type 2)",
+        "Gold / Reporting"
+      ],
+      "description": "Operational healthcare sources are extracted and staged in ADLS Gen2. Event notifications support Snowpipe ingestion into Snowflake Bronze, followed by incremental Bronze-to-Silver processing and Silver-to-Gold transformations for analytics and reporting."
+    },
+    "tech": [
+      "Snowflake",
+      "Azure Data Factory",
+      "ADLS Gen2",
+      "Azure Event Grid",
+      "Snowpipe",
+      "Streams & Tasks",
+      "Snowflake SQL",
+      "Stored Procedures",
+      "SCD Type 2",
+      "Databricks"
+    ],
+    "features": [
+      "Healthcare multi-source integration",
+      "Event-driven file ingestion",
+      "Snowflake Medallion Architecture",
+      "Incremental processing with Streams and Tasks",
+      "Silver-layer historization using SCD Type 2",
+      "Gold-layer dimensional models and reporting"
+    ],
+    "challenges": [
+      "Modernizing a multi-stage legacy Data Vault and Synapse architecture",
+      "Integrating heterogeneous pharmacy, clinical, and care-management sources",
+      "Maintaining historical accuracy and data quality during migration"
+    ],
+    "solutions": [
+      "Used standardized ADLS-to-Snowflake ingestion patterns",
+      "Applied event notifications and Snowpipe for automated loading",
+      "Used Streams, Tasks, and SQL procedures for incremental transformations and historization",
+      "Applied validation and reconciliation during modernization"
+    ],
+    "image": "snowpipe",
+    "category": [
+      "azure",
+      "snowflake",
+      "etl"
+    ]
+  },
+  {
+    "id": "dart-platform-migration",
+    "title": "DART Platform Migration — Bullseye to DART",
+    "desc": "Worked within a retail technology environment supporting the transition from the Bullseye platform to DART. The migration connects existing platform workflows with the target DART environment; the programme is documented as ongoing.",
+    "highlights": [
+      "Worked in the context of the Bullseye-to-DART platform migration",
+      "Reviewed the source-to-target transition and related platform workflow dependencies",
+      "Built understanding of the data and processing touchpoints involved in the migration",
+      "Supported investigation and validation activities across retail data workflows"
+    ],
+    "impact": {
+      "scale": "Platform migration from Bullseye to DART",
+      "accuracy": "Source-to-target understanding and workflow validation",
+      "volume": "Retail platform data and related processing workflows",
+      "performance": "Migration programme documented as ongoing"
+    },
+    "architecture": {
+      "flow": [
+        "Bullseye Platform",
+        "Migration & Transition Workflows",
+        "DART Platform"
+      ],
+      "description": "The documented migration is from the Bullseye platform to DART. The programme is ongoing; this project entry focuses on the platform transition rather than describing it as a completed campaign-data migration."
+    },
+    "tech": [
+      "SQL",
+      "Azure Data Factory",
+      "Azure Data Lake Storage",
+      "Databricks",
+      "Retail Data Workflows"
+    ],
+    "features": [
+      "Bullseye-to-DART platform migration context",
+      "Source-to-target workflow understanding",
+      "Data validation and migration support"
+    ],
+    "challenges": [
+      "Understanding dependencies between the existing and target platforms",
+      "Maintaining consistency across workflows during platform transition"
+    ],
+    "solutions": [
+      "Reviewed platform workflow dependencies and migration touchpoints",
+      "Used data validation and investigation to support reliable transition activities"
+    ],
+    "image": "campaign",
+    "category": [
+      "azure",
+      "snowflake",
+      "etl"
+    ]
+  },
+  {
+    "id": "stratum-retail-analytics",
+    "title": "Stratum — Enterprise Retail & Shopper Analytics Platform",
+    "desc": "Worked within the Stratum retail analytics ecosystem, a Snowflake-centered platform that transforms first-party loyalty and point-of-sale data into shopper, product, store, and category insights. The platform uses large transaction fact tables, dimensional models, historized dimensions, and workload-aware query optimization to support analytics and client reporting.",
+    "highlights": [
+      "Worked with the Stratum data warehouse concepts supporting shopper, household, loyalty card, product, store, calendar, and transaction analytics",
+      "Reviewed transaction-level modelling patterns around TRANSACTION_ITEM_FCT, a platform fact table documented at approximately 80B+ rows",
+      "Worked with dimensional modelling, surrogate keys, star-schema structures, and SCD Type 2 dimension history",
+      "Reviewed Snowflake micro-partition pruning and clustering strategy, including clustering on fiscal_week_id and modality_code for high-volume transaction data",
+      "Explored the Stratum 2.0 / InsightsOS architecture and its Snowflake, Azure, Databricks, and analytics-consumption components"
+    ],
+    "impact": {
+      "scale": "Enterprise retail analytics platform with an approximately 80B+ row transaction item fact table",
+      "accuracy": "Dimensional models and historized dimensions support consistent historical analysis",
+      "volume": "First-party shopper, loyalty, product, store, and point-of-sale transaction data",
+      "performance": "Workload-aware clustering and micro-partition pruning support large-scale analytical queries"
+    },
+    "architecture": {
+      "flow": [
+        "Retail POS / Loyalty / Product / Store Sources",
+        "Azure Data Lake / Cloud Landing",
+        "Snowflake Ingestion & Staging",
+        "Fact & Dimension Models",
+        "InsightsOS / Analytics Layer",
+        "Power BI / Data Sharing / Reporting"
+      ],
+      "description": "Retail point-of-sale and reference data are landed in cloud storage, ingested and staged for Snowflake modelling, then organized into transaction facts and dimensional structures for analytics, reporting, and data sharing."
+    },
+    "tech": [
+      "Snowflake",
+      "SQL",
+      "Azure",
+      "ADLS Gen2",
+      "Databricks",
+      "Dimensional Modelling",
+      "Star Schema",
+      "SCD Type 2",
+      "Surrogate Keys",
+      "Clustering",
+      "Micro-Partition Pruning",
+      "Query Optimization"
+    ],
+    "features": [
+      "Retail and shopper transaction analytics",
+      "Large-scale transaction fact modelling",
+      "Dimensional modelling and surrogate-key relationships",
+      "SCD Type 2 historical dimensions",
+      "Snowflake clustering and query-pruning concepts",
+      "Analytics and reporting data preparation"
+    ],
+    "challenges": [
+      "Handling very high-volume transaction-level data",
+      "Preserving historical accuracy as product, store, and shopper attributes change",
+      "Maintaining analytical performance across flexible query patterns"
+    ],
+    "solutions": [
+      "Used dimensional modelling principles to organize facts and dimensions",
+      "Applied SCD Type 2 patterns to preserve historical dimension versions",
+      "Considered query filters and clustering keys to improve micro-partition pruning"
+    ],
+    "image": "Azure_Data_Engineering_Tools",
+    "category": [
+      "snowflake",
+      "azure",
+      "etl"
+    ]
+  }
 ]
