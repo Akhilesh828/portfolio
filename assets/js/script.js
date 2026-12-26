@@ -27,36 +27,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ================= SCROLL HANDLER ================= */
-  window.addEventListener("scroll", handleScroll);
-  window.addEventListener("load", handleScroll);
+  const scrollTopBtn = document.querySelector("#scroll-top");
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".navbar a");
+  let scrollFramePending = false;
 
   function handleScroll() {
-    closeMenu();
-
-    const scrollTopBtn = document.querySelector("#scroll-top");
-
-    if (window.scrollY > 60) {
-      scrollTopBtn?.classList.add("active");
-    } else {
-      scrollTopBtn?.classList.remove("active");
+    // Close the mobile menu only when it is actually open.
+    if (navbar.classList.contains("nav-toggle")) {
+      closeMenu();
     }
 
-    // Scroll Spy
-    document.querySelectorAll("section").forEach(section => {
-      const height = section.offsetHeight;
-      const offset = section.offsetTop - 200;
-      const top = window.scrollY;
-      const id = section.getAttribute("id");
+    const scrollY = window.scrollY;
+    scrollTopBtn?.classList.toggle("active", scrollY > 60);
 
-      if (top > offset && top < offset + height) {
-        document.querySelectorAll(".navbar a")
-          .forEach(link => link.classList.remove("active"));
+    // Scroll spy: reuse cached sections and navigation links.
+    let activeSectionId = null;
 
-        document.querySelector(`.navbar a[href="#${id}"]`)
-          ?.classList.add("active");
+    sections.forEach(section => {
+      const top = section.offsetTop - 200;
+      const bottom = top + section.offsetHeight;
+
+      if (scrollY > top && scrollY < bottom) {
+        activeSectionId = section.id;
       }
     });
+
+    navLinks.forEach(link => {
+      const isActive = activeSectionId !== null &&
+        link.getAttribute("href") === `#${activeSectionId}`;
+      link.classList.toggle("active", isActive);
+    });
   }
+
+  function scheduleScrollUpdate() {
+    if (scrollFramePending) return;
+
+    scrollFramePending = true;
+    requestAnimationFrame(() => {
+      handleScroll();
+      scrollFramePending = false;
+    });
+  }
+
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("load", handleScroll);
 
 document.querySelectorAll("a").forEach(link => {
   link.addEventListener("dragstart", (e) => e.preventDefault());
