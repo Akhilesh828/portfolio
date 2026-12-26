@@ -97,34 +97,6 @@ document.querySelectorAll("a").forEach(link => {
   });
 
 
-  /* ================= FETCH DATA ================= */
-  async function fetchData(type = "skills") {
-    const path = type === "skills"
-      ? "skills.json"
-      : "./data/projects.json";
-
-    const response = await fetch(path);
-    return await response.json();
-  }
-
-
-  /* ================= SHOW SKILLS ================= */
-  function showSkills(skills) {
-    const skillsContainer = document.getElementById("skillsContainer");
-
-    const skillHTML = skills.map(skill => `
-      <div class="bar">
-        <div class="info">
-          <img src="${skill.icon}" alt="skill" />
-          <span>${skill.name}</span>
-        </div>
-      </div>
-    `).join("");
-
-    skillsContainer.innerHTML = skillHTML;
-  }
-
-
   /* ================= SHOW PROJECTS ================= */
 function showProjects(projects) {
   const projectsContainer = document.querySelector("#work .box-container");
@@ -332,13 +304,13 @@ function initProjectFilter() {
 
 /* ================= INIT PROJECTS ================= */
 
-fetchData()
-  .then(showSkills)
-  .catch(err => console.error("Skills load error:", err));
-
-fetchData("projects")
-  .then(data => {
-    showProjects(data);
+fetch("./data/projects.json")
+  .then(response => {
+    if (!response.ok) throw new Error(`Projects request failed: ${response.status}`);
+    return response.json();
+  })
+  .then(projects => {
+    showProjects(projects);
     initProjectFilter();
   })
   .catch(err => console.error("Projects load error:", err));
