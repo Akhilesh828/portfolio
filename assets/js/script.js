@@ -438,6 +438,8 @@ if (toggleBtn) {
 
     toggleBtn.classList.toggle("fa-sun");
     toggleBtn.classList.toggle("fa-moon");
+    toggleBtn.setAttribute("aria-pressed", String(isDark));
+    toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
 
     if (typeof window.initParticles === "function") {
       window.initParticles();
@@ -459,6 +461,8 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("dark");
     toggleBtn?.classList.add("fa-sun");
     toggleBtn?.classList.remove("fa-moon");
+    toggleBtn?.setAttribute("aria-pressed", "true");
+    toggleBtn?.setAttribute("aria-label", "Switch to light mode");
   }
 });
 
