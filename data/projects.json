@@ -1,7 +1,7 @@
 [
   {
     "id": "oracle-snowflake",
-    "title": "Enterprise Oracle-to-Snowflake Migration (HLDS)",
+    "title": "Enterprise Oracle-to-Snowflake Migration",
     "desc": "Migrated enterprise healthcare data from legacy Oracle systems to Snowflake for an enterprise healthcare programme. The work focused on reliable bulk ingestion, data validation, reconciliation, and resolving complex source-data formatting issues.",
     "highlights": [
       "Migrated 500+ Oracle tables and 100+ views into Snowflake",
