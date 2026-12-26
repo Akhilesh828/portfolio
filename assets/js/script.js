@@ -118,7 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ================= TYPED JS ================= */
-  if (window.Typed && document.querySelector(".typing-text")) {
+  if (window.Typed && document.querySelector(".typing-text") &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     new Typed(".typing-text", {
       strings: [
         "Data Engineer",
@@ -240,7 +241,7 @@ function openProjectModal(project) {
       <!-- 🔥 STICKY HEADER -->
       <div class="modal-header">
         <h2 id="project-modal-title">${project.title}</h2>
-        <span class="close-btn" role="button" tabindex="0" aria-label="Close project details">&times;</span>
+        <button type="button" class="close-btn" aria-label="Close project details">&times;</button>
       </div>
 
       <div class="modal-body">
@@ -327,12 +328,6 @@ function openProjectModal(project) {
   closeButton?.focus();
 
   closeButton?.addEventListener("click", closeModal);
-  closeButton?.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      closeModal();
-    }
-  });
 
   modal.onkeydown = event => {
     if (event.key === "Escape") {
@@ -419,7 +414,8 @@ fetch("./data/projects.json")
   function initTilt() {
     const tiltElements = document.querySelectorAll(".tilt");
 
-    if (tiltElements.length && window.VanillaTilt) {
+    if (tiltElements.length && window.VanillaTilt &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.VanillaTilt.init(tiltElements, { max: 15 });
     }
   }
@@ -427,7 +423,8 @@ fetch("./data/projects.json")
 
   /* ================= SCROLL REVEAL ================= */
   function revealProjects() {
-    if (!window.ScrollReveal) return;
+    if (!window.ScrollReveal ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const sr = window.ScrollReveal({
       origin: "top",
