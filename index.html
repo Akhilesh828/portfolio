@@ -447,7 +447,9 @@
 
   <script>
     (function () {
-      emailjs.init("X4Giq9uoOBYyiTnre");
+      if (window.emailjs && typeof window.emailjs.init === "function") {
+        window.emailjs.init("X4Giq9uoOBYyiTnre");
+      }
     })();
   </script>
 </body>
