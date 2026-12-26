@@ -424,35 +424,54 @@ profileImg?.addEventListener("click", () => {
 const buttons = document.querySelectorAll(".btn");
 
 buttons.forEach(btn => {
-
   let currentX = 0;
   let currentY = 0;
   let targetX = 0;
   let targetY = 0;
+  let animationFrame = null;
 
-  const strength = 1.25;   // magnetic strength
-  const ease = 1.12;       // smoothness (lower = smoother)
+  const strength = 1.25;
+  const ease = 0.18;
+  const settleThreshold = 0.1;
+
+  // Preserve the existing resting scale without running an idle animation loop.
+  btn.style.transform = "translate(0px, 0px) scale(1.05)";
 
   function animate() {
     currentX += (targetX - currentX) * ease;
     currentY += (targetY - currentY) * ease;
+
+    const settled =
+      Math.abs(targetX - currentX) < settleThreshold &&
+      Math.abs(targetY - currentY) < settleThreshold;
+
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+    }
 
     btn.style.transform = `
       translate(${currentX}px, ${currentY}px)
       scale(1.05)
     `;
 
-    requestAnimationFrame(animate);
+    if (settled) {
+      animationFrame = null;
+    } else {
+      animationFrame = requestAnimationFrame(animate);
+    }
   }
 
-  animate();
+  function scheduleAnimation() {
+    if (animationFrame === null) {
+      animationFrame = requestAnimationFrame(animate);
+    }
+  }
 
   btn.addEventListener("mousemove", (e) => {
-
     if (window.innerWidth < 768) return;
 
     const rect = btn.getBoundingClientRect();
-
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
 
@@ -462,11 +481,13 @@ buttons.forEach(btn => {
 
     targetX = x * strength;
     targetY = y * strength;
+    scheduleAnimation();
   });
 
   btn.addEventListener("mouseleave", () => {
     targetX = 0;
     targetY = 0;
+    scheduleAnimation();
   });
 
   /* ================= RIPPLE ================= */
