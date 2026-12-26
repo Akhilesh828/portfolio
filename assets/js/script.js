@@ -311,7 +311,7 @@ function initProjectFilter() {
       const projectBoxes = document.querySelectorAll(".work .box");
 
       projectBoxes.forEach(box => {
-        const categories = box.getAttribute("data-category").split(" ");
+        const categories = (box.getAttribute("data-category") || "").split(" ");
 
         if (filter === "all" || categories.includes(filter)) {
           box.style.display = "block";
@@ -616,20 +616,24 @@ fetch("./data/skills.json")
   })
   .then(data => {
     const container = document.getElementById("skills-container");
+    if (!container || !Array.isArray(data)) {
+      throw new Error("Skills container is missing or skills data is invalid.");
+    }
 
-    data.forEach(skill => {
+    const cards = data.map(skill => {
+      if (!skill || !Array.isArray(skill.tags)) return "";
       const card = document.createElement("div");
       card.classList.add("stack-card");
-
       card.innerHTML = `
-        <h3>${skill.title}</h3>
+        <h3>${skill.title || "Skills"}</h3>
         <div class="tags">
           ${skill.tags.map(tag => `<span>${tag}</span>`).join("")}
         </div>
       `;
-
-      container.appendChild(card);
+      return card;
     });
+
+    container.replaceChildren(...cards.filter(Boolean));
   })
   .catch(error => console.error("Error loading skills:", error));
 
@@ -641,42 +645,37 @@ fetch("./data/skills.json")
   })
   .then(data => {
     const container = document.getElementById("experience-container");
+    if (!container || !Array.isArray(data)) {
+      throw new Error("Experience container is missing or experience data is invalid.");
+    }
 
-    data.forEach(exp => {
+    const experienceHTML = data.map(exp => {
       const sideClass = exp.side === "right" ? "right" : "left";
+      const tech = Array.isArray(exp.tech) ? exp.tech : [];
+      const points = Array.isArray(exp.points) ? exp.points : [];
 
-      const expHTML = `
+      return `
         <div class="container ${sideClass}">
           <div class="content">
-
-            <div class="tag">
-              <h2>${exp.company}</h2>
-            </div>
-
+            <div class="tag"><h2>${exp.company || ""}</h2></div>
             <div class="desc">
-              <h3>${exp.role}</h3>
-
-              <p class="tech-stack">
-                ${exp.tech.join(" • ")}
-              </p>
-
-              <p>${exp.duration}</p>
-
+              <h3>${exp.role || ""}</h3>
+              <p class="tech-stack">${tech.join(" • ")}</p>
+              <p>${exp.duration || ""}</p>
               <div class="exp-content">
-                ${exp.points.map(point => `
+                ${points.map(point => `
                   <div class="exp-block">
-                    <h4>${point.title}</h4>
-                    <p>${point.desc}</p>
+                    <h4>${point.title || ""}</h4>
+                    <p>${point.desc || ""}</p>
                   </div>
                 `).join("")}
               </div>
-
             </div>
           </div>
         </div>
       `;
+    }).join("");
 
-      container.innerHTML += expHTML;
-    });
+    container.innerHTML = experienceHTML;
   })
   .catch(err => console.error("Error loading experience:", err));
