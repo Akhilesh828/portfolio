@@ -50,7 +50,7 @@
       "Used reconciliation queries and comparison checks to validate migrated data",
       "Standardized repeatable ingestion and migration steps"
     ],
-    "image": "oracle-snowflake-migration",
+    "image": "hlds-oracle-snowflake-migration",
     "category": [
       "snowflake",
       "aws",
@@ -116,7 +116,7 @@
       "Used Streams, Tasks, and SQL procedures for incremental transformations and historization",
       "Applied validation and reconciliation during modernization"
     ],
-    "image": "hw-medallion-modernization",
+    "image": "health-wellness-analytics",
     "category": [
       "azure",
       "snowflake",
@@ -167,7 +167,7 @@
       "Reviewed platform workflow dependencies and migration touchpoints",
       "Used data validation and investigation to support reliable transition activities"
     ],
-    "image": "dart-platform-transition",
+    "image": "bullseye-to-dart-migration",
     "category": [
       "azure",
       "snowflake",
