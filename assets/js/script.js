@@ -509,10 +509,12 @@ buttons.forEach(btn => {
 
 
 
-window.addEventListener("scroll", () => {
-  document.querySelector("header")
-    .classList.toggle("scrolled", window.scrollY > 50);
-});
+const pageHeader = document.querySelector("header");
+if (pageHeader) {
+  window.addEventListener("scroll", () => {
+    pageHeader.classList.toggle("scrolled", window.scrollY > 50);
+  }, { passive: true });
+}
 
 
 
@@ -520,31 +522,76 @@ window.addEventListener("scroll", () => {
 
 
 const form = document.getElementById("contact-form");
-const btn = document.getElementById("submit-btn");
+const submitButton = document.getElementById("submit-btn");
+const formStatus = document.getElementById("form-status");
 
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
+if (form && submitButton) {
+  let isSending = false;
+  const buttonLabel = submitButton.firstChild;
 
-  btn.innerText = "Sending...";
-  btn.disabled = true;
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-  emailjs.sendForm("service_vmo93wh", "template_tgycpmv", this)
-    .then(() => {
-      document.getElementById("form-status").style.display = "block";
-      btn.innerText = "Sent ✅";
+    if (isSending) return;
+
+    if (!window.emailjs || typeof window.emailjs.sendForm !== "function") {
+      if (formStatus) {
+        formStatus.textContent = "Message service is temporarily unavailable. Please try again later.";
+        formStatus.style.color = "#f44336";
+        formStatus.style.display = "block";
+      }
+      return;
+    }
+
+    isSending = true;
+    submitButton.disabled = true;
+    if (buttonLabel && buttonLabel.nodeType === Node.TEXT_NODE) {
+      buttonLabel.nodeValue = " Sending...";
+    } else {
+      submitButton.textContent = "Sending...";
+    }
+    if (formStatus) formStatus.style.display = "none";
+
+    try {
+      await window.emailjs.sendForm("service_vmo93wh", "template_tgycpmv", this);
+
+      if (formStatus) {
+        formStatus.textContent = "Message sent successfully 🚀";
+        formStatus.style.color = "#4CAF50";
+        formStatus.style.display = "block";
+      }
+      if (buttonLabel && buttonLabel.nodeType === Node.TEXT_NODE) {
+        buttonLabel.nodeValue = " Sent ✅ ";
+      } else {
+        submitButton.textContent = "Sent ✅";
+      }
       this.reset();
-    })
-    .catch(() => {
-      btn.innerText = "Send Message";
-      btn.disabled = false;
-      alert("Failed ❌");
-    });
-});
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      if (buttonLabel && buttonLabel.nodeType === Node.TEXT_NODE) {
+        buttonLabel.nodeValue = " Send Message ";
+      } else {
+        submitButton.textContent = "Send Message";
+      }
+      submitButton.disabled = false;
+      if (formStatus) {
+        formStatus.textContent = "Message could not be sent. Please try again.";
+        formStatus.style.color = "#f44336";
+        formStatus.style.display = "block";
+      }
+    } finally {
+      isSending = false;
+    }
+  });
+}
 
 
   /* ================= Skills ================= */
 fetch("./data/skills.json")
-  .then(response => response.json())
+  .then(response => {
+    if (!response.ok) throw new Error(`Skills request failed: ${response.status}`);
+    return response.json();
+  })
   .then(data => {
     const container = document.getElementById("skills-container");
 
@@ -566,7 +613,10 @@ fetch("./data/skills.json")
 
 
   fetch("./data/experiences.json")
-  .then(res => res.json())
+  .then(res => {
+    if (!res.ok) throw new Error(`Experience request failed: ${res.status}`);
+    return res.json();
+  })
   .then(data => {
     const container = document.getElementById("experience-container");
 
