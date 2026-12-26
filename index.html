@@ -317,7 +317,7 @@
         </div>
 
         <!-- RIGHT SIDE (FORM) -->
-        <form id="contact-form">
+        <form id="contact-form" aria-label="Contact form">
 
           <div class="form-group">
 
@@ -355,7 +355,7 @@
           </div>
 
         </form>
-        <p id="form-status" style="display:none; color: #4CAF50; margin-top:10px;">
+        <p id="form-status" role="status" aria-live="polite" aria-atomic="true" style="display:none; color: #4CAF50; margin-top:10px;">
           Message sent successfully 🚀
         </p>
 
@@ -441,7 +441,7 @@
 
   <script src="./assets/js/script.js"></script>
 
-  <div id="projectModal" class="project-modal"></div>
+  <div id="projectModal" class="project-modal" aria-hidden="true" tabindex="-1"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
