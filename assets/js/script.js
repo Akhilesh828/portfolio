@@ -72,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const isActive = activeSectionId !== null &&
         link.getAttribute("href") === `#${activeSectionId}`;
       link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }
 
@@ -103,7 +108,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target) {
         window.scrollTo({
           top: target.offsetTop - headerHeight,
-          behavior: "smooth"
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth"
         });
       }
     });
