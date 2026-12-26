@@ -28,18 +28,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ================= SCROLL HANDLER ================= */
   const scrollTopBtn = document.querySelector("#scroll-top");
+  const pageHeader = document.querySelector("header");
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".navbar a");
   let scrollFramePending = false;
 
   function handleScroll() {
     // Close the mobile menu only when it is actually open.
-    if (navbar.classList.contains("nav-toggle")) {
+    if (navbar?.classList.contains("nav-toggle")) {
       closeMenu();
     }
 
     const scrollY = window.scrollY;
     scrollTopBtn?.classList.toggle("active", scrollY > 60);
+    pageHeader?.classList.toggle("scrolled", scrollY > 50);
 
     // Scroll spy: reuse cached sections and navigation links.
     let activeSectionId = null;
@@ -72,10 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
   window.addEventListener("load", handleScroll);
-
-document.querySelectorAll("a").forEach(link => {
-  link.addEventListener("dragstart", (e) => e.preventDefault());
-});
+  handleScroll();
 
   /* ================= SMOOTH SCROLL ================= */
   document.querySelectorAll('a[href*="#"]').forEach(anchor => {
@@ -202,13 +201,17 @@ function openProjectModal(project) {
   const tech = project.tech || [];
   const highlights = project.highlights || [];
 
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "project-modal-title");
+
   modal.innerHTML = `
     <div class="modal-content">
 
       <!-- 🔥 STICKY HEADER -->
       <div class="modal-header">
-        <h2>${project.title}</h2>
-        <span class="close-btn">&times;</span>
+        <h2 id="project-modal-title">${project.title}</h2>
+        <span class="close-btn" role="button" tabindex="0" aria-label="Close project details">&times;</span>
       </div>
 
       <div class="modal-body">
@@ -284,16 +287,25 @@ function openProjectModal(project) {
 
   modal.classList.add("active");
 
-  // ✅ close button
-  modal.querySelector(".close-btn").onclick = () => {
-    modal.classList.remove("active");
+  // Close controls support both pointer and keyboard interaction.
+  const closeButton = modal.querySelector(".close-btn");
+  const closeModal = () => modal.classList.remove("active");
+
+  closeButton?.addEventListener("click", closeModal);
+  closeButton?.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      closeModal();
+    }
+  });
+
+  modal.onkeydown = event => {
+    if (event.key === "Escape") closeModal();
   };
 
-  // ✅ click outside
-  modal.onclick = (e) => {
-    if (e.target.id === "projectModal") {
-      modal.classList.remove("active");
-    }
+  // Clicking the backdrop closes the dialog.
+  modal.onclick = event => {
+    if (event.target === modal) closeModal();
   };
 }
   /* ================= PROJECT FILTER ================= */
@@ -531,14 +543,6 @@ buttons.forEach(btn => {
 
 
 
-const pageHeader = document.querySelector("header");
-if (pageHeader) {
-  window.addEventListener("scroll", () => {
-    pageHeader.classList.toggle("scrolled", window.scrollY > 50);
-  }, { passive: true });
-}
-
-
 
 
 
@@ -588,6 +592,7 @@ if (form && submitButton) {
         submitButton.textContent = "Sent ✅";
       }
       this.reset();
+      submitButton.disabled = false;
     } catch (error) {
       console.error("Contact form submission failed:", error);
       if (buttonLabel && buttonLabel.nodeType === Node.TEXT_NODE) {
