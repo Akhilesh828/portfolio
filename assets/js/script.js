@@ -165,7 +165,7 @@ function showProjects(projects) {
         <div class="box tilt"
              data-category="${categories.join(" ") || 'all'}">
 
-          <img src="./assets/images/projects/${project.image}.svg" alt="${title}" loading="lazy" decoding="async" />
+          <img src="./assets/images/projects/${project.image}.png" alt="${title}" loading="lazy" decoding="async" />
 
           <div class="content">
 
