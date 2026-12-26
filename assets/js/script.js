@@ -6,20 +6,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("nav-overlay");
 
   function closeMenu() {
-    menu.classList.remove("fa-times");
-    navbar.classList.remove("nav-toggle");
-    overlay.classList.remove("active");
+    menu?.classList.remove("fa-times");
+    navbar?.classList.remove("nav-toggle");
+    overlay?.classList.remove("active");
     document.body.classList.remove("no-scroll");
   }
 
-  menu.addEventListener("click", () => {
+  menu?.addEventListener("click", () => {
     menu.classList.toggle("fa-times");
-    navbar.classList.toggle("nav-toggle");
-    overlay.classList.toggle("active");
+    navbar?.classList.toggle("nav-toggle");
+    overlay?.classList.toggle("active");
     document.body.classList.toggle("no-scroll");
   });
 
-  overlay.addEventListener("click", closeMenu);
+  overlay?.addEventListener("click", closeMenu);
 
   document.querySelectorAll(".navbar a").forEach(link => {
     link.addEventListener("click", closeMenu);
@@ -82,8 +82,11 @@ document.querySelectorAll("a").forEach(link => {
     anchor.addEventListener("click", function (e) {
       e.preventDefault();
 
-      const headerHeight = document.querySelector("header").offsetHeight;
-      const target = document.querySelector(this.getAttribute("href"));
+      const headerHeight = document.querySelector("header")?.offsetHeight || 0;
+      const href = this.getAttribute("href");
+      if (!href || !href.startsWith("#")) return;
+
+      const target = document.getElementById(href.slice(1));
 
       if (target) {
         window.scrollTo({
@@ -96,29 +99,34 @@ document.querySelectorAll("a").forEach(link => {
 
 
   /* ================= TYPED JS ================= */
-  new Typed(".typing-text", {
-    strings: [
-      "Data Engineer",
-      "Snowflake Developer",
-      "Azure Data Engineer",
-      "ETL Pipeline Builder",
-      "Data Warehousing",
-      "SQL Developer"
-    ],
-    loop: true,
-    typeSpeed: 50,
-    backSpeed: 25,
-    backDelay: 500,
-  });
+  if (window.Typed && document.querySelector(".typing-text")) {
+    new Typed(".typing-text", {
+      strings: [
+        "Data Engineer",
+        "Snowflake Developer",
+        "Azure Data Engineer",
+        "ETL Pipeline Builder",
+        "Data Warehousing",
+        "SQL Developer"
+      ],
+      loop: true,
+      typeSpeed: 50,
+      backSpeed: 25,
+      backDelay: 500,
+    });
+  }
 
 
   /* ================= SHOW PROJECTS ================= */
 function showProjects(projects) {
   const projectsContainer = document.querySelector("#work .box-container");
+  if (!projectsContainer || !Array.isArray(projects)) return;
 
-  const projectHTML = projects
+  const visibleProjects = projects
     .slice(0, 5)
-    .filter(project => !project.category?.includes("android"))
+    .filter(project => !project.category?.includes("android"));
+
+  const projectHTML = visibleProjects
     .map((project, index) => {
 
       const title = project.title || "Project";
@@ -161,7 +169,7 @@ function showProjects(projects) {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const index = btn.getAttribute("data-index");
-      openProjectModal(projects[index]);
+      openProjectModal(visibleProjects[index]);
     });
   });
 
@@ -171,7 +179,7 @@ document.querySelectorAll(".work .box").forEach((box, index) => {
     if (window.innerWidth <= 768) {
       box.classList.toggle("active"); // 🔥 expand card
     } else {
-      openProjectModal(projects[index]);
+      openProjectModal(visibleProjects[index]);
     }
 
   });
@@ -188,6 +196,7 @@ document.querySelectorAll(".work .box").forEach((box, index) => {
 function openProjectModal(project) {
 
   const modal = document.getElementById("projectModal");
+  if (!modal || !project) return;
 
   const architecture = project.architecture?.flow?.join(" → ");
   const tech = project.tech || [];
@@ -338,15 +347,17 @@ fetch("./data/projects.json")
   function initTilt() {
     const tiltElements = document.querySelectorAll(".tilt");
 
-    if (tiltElements.length) {
-      VanillaTilt.init(tiltElements, { max: 15 });
+    if (tiltElements.length && window.VanillaTilt) {
+      window.VanillaTilt.init(tiltElements, { max: 15 });
     }
   }
 
 
   /* ================= SCROLL REVEAL ================= */
   function revealProjects() {
-    const sr = ScrollReveal({
+    if (!window.ScrollReveal) return;
+
+    const sr = window.ScrollReveal({
       origin: "top",
       distance: "80px",
       duration: 1000,
@@ -367,19 +378,30 @@ if (toggleBtn) {
     document.body.classList.toggle("dark");
 
     const isDark = document.body.classList.contains("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch (error) {
+      console.warn("Theme preference could not be saved:", error);
+    }
 
     toggleBtn.classList.toggle("fa-sun");
     toggleBtn.classList.toggle("fa-moon");
 
-    initParticles();
+    if (typeof window.initParticles === "function") {
+      window.initParticles();
+    }
   });
 }
 
 
 /* ================= LOAD SAVED THEME ================= */
 window.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("theme");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (error) {
+    console.warn("Saved theme could not be read:", error);
+  }
 
   if (savedTheme === "dark") {
     document.body.classList.add("dark");
