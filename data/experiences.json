@@ -52,32 +52,28 @@
     "side": "right",
     "points": [
       {
-        "title": "🏗️ Enterprise Data Platforms",
-        "desc": "Contributed to data engineering workflows across retail analytics and Health & Wellness platforms using Snowflake and Azure services."
+        "title": "🏥 Health & Wellness Platform Modernization",
+        "desc": "Contributed to healthcare data-platform modernization using Snowflake Medallion patterns, Azure Data Factory, ADLS Gen2, Event Grid, Snowpipe, Streams, Tasks, and SQL-based transformations."
       },
       {
-        "title": "❄️ Health & Wellness Modernization",
-        "desc": "Worked with Snowflake Medallion architecture and event-driven ingestion patterns using Azure Event Grid, Queue Storage, Snowpipe, Streams, and Tasks."
-      },
-      {
-        "title": "🎯 Bullseye Campaign Data Migration",
-        "desc": "Supported campaign data ingestion, migration, and transformation workflows using Azure Data Factory, Databricks, and Snowflake."
+        "title": "🎯 Campaign Ecosystem & Bullseye Workflows",
+        "desc": "Worked within campaign data workflows spanning Prism and Bullseye, with Azure Data Factory orchestration, ADLS data movement, Databricks processing, and downstream measurement datasets."
       },
       {
         "title": "🛒 Stratum Retail Analytics",
-        "desc": "Worked within the Stratum retail analytics ecosystem, gaining project exposure to Snowflake dimensional models, SCD Type 2 dimensions, large transaction fact tables, and performance optimization patterns."
+        "desc": "Worked within the Stratum ecosystem and developed understanding of Snowflake transaction fact models, dimensional modelling, SCD Type 2 dimensions, and clustering concepts for high-volume retail analytics."
       },
       {
-        "title": "🔄 Data Processing & CDC",
-        "desc": "Worked with incremental data processing patterns using Snowflake Streams, Tasks, SQL transformations, and validation workflows."
+        "title": "🔄 Data Processing & Validation",
+        "desc": "Worked with incremental and batch-processing patterns, SQL transformations, data-quality checks, reconciliation, and controlled reprocessing across enterprise data workflows."
       },
       {
-        "title": "🛠️ Production Reliability",
-        "desc": "Supported production data workflows through issue investigation, SQL analysis, data validation, reruns, and operational troubleshooting."
+        "title": "🛠️ Production Support & Reliability",
+        "desc": "Supported production data workflows through issue investigation, SQL analysis, pipeline-status checks, data validation, reruns, and operational troubleshooting."
       },
       {
-        "title": "🤝 Documentation & Knowledge Transfer",
-        "desc": "Maintained operational documentation and supported knowledge-transfer activities across project workflows."
+        "title": "📘 Documentation & Knowledge Sharing",
+        "desc": "Maintained technical and operational notes to understand end-to-end data flows, platform dependencies, processing patterns, and recovery procedures."
       }
     ]
   }
