@@ -4630,3 +4630,67 @@ body.dark .about .certifications li::before {
     font-size: 1.3rem;
   }
 }
+
+
+/* ABOUT — CERTIFICATIONS: MATCH BODY COPY TYPOGRAPHY */
+.about .content .certifications {
+  margin: 1.2rem 0 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.about .content .certifications h4 {
+  margin: 0 0 0.7rem;
+  color: var(--primary);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.about .content .certifications ul {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about .content .certifications li {
+  position: relative;
+  margin: 0 0 0.35rem;
+  padding: 0 0 0 1.8rem;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.about .content .certifications li::before {
+  content: "•";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--primary);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+body.dark .about .content .certifications h4,
+body.dark .about .content .certifications li::before {
+  color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+  .about .content .certifications,
+  .about .content .certifications h4,
+  .about .content .certifications li {
+    text-align: left;
+  }
+}
