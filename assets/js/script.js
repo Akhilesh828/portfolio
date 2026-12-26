@@ -7,16 +7,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeMenu() {
     menu?.classList.remove("fa-times");
+    menu?.classList.add("fa-bars");
+    menu?.setAttribute("aria-expanded", "false");
+    menu?.setAttribute("aria-label", "Open navigation menu");
     navbar?.classList.remove("nav-toggle");
     overlay?.classList.remove("active");
     document.body.classList.remove("no-scroll");
   }
 
   menu?.addEventListener("click", () => {
-    menu.classList.toggle("fa-times");
-    navbar?.classList.toggle("nav-toggle");
-    overlay?.classList.toggle("active");
-    document.body.classList.toggle("no-scroll");
+    const isOpen = navbar?.classList.toggle("nav-toggle") ?? false;
+    menu.classList.toggle("fa-times", isOpen);
+    menu.classList.toggle("fa-bars", !isOpen);
+    menu.setAttribute("aria-expanded", String(isOpen));
+    menu.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    overlay?.classList.toggle("active", isOpen);
+    document.body.classList.toggle("no-scroll", isOpen);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && navbar?.classList.contains("nav-toggle")) {
+      closeMenu();
+      menu?.focus();
+    }
   });
 
   overlay?.addEventListener("click", closeMenu);
