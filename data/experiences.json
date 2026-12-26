@@ -56,8 +56,8 @@
         "desc": "Contributed to healthcare data-platform modernization using Snowflake Medallion patterns, Azure Data Factory, ADLS Gen2, Event Grid, Snowpipe, Streams, Tasks, and SQL-based transformations."
       },
       {
-        "title": "🎯 Campaign Ecosystem & Bullseye Workflows",
-        "desc": "Worked within campaign data workflows spanning Prism and Bullseye, with Azure Data Factory orchestration, ADLS data movement, Databricks processing, and downstream measurement datasets."
+        "title": "🎯 DART Platform Migration",
+        "desc": "Worked in the context of the Bullseye-to-DART platform migration, reviewing platform dependencies, data workflows, and related validation activities."
       },
       {
         "title": "🛒 Stratum Retail Analytics",
