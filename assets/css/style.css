@@ -1160,6 +1160,11 @@ header .logo:hover {
 #theme-toggle {
   font-size: 2rem;
   cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 1;
 }
 
 #menu {
@@ -4515,4 +4520,20 @@ body.dark .footer .box a {
     font-size: 1.6rem;
   }
 
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
