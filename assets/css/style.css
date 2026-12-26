@@ -2841,11 +2841,22 @@ body:not(.dark) .modal-header {
   top: 15px;
   right: 20px;
 
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
   font-size: 2rem;
+  line-height: 1;
   cursor: pointer;
 
   color: var(--text-main);
   transition: 0.3s ease;
+}
+
+.close-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+  border-radius: 4px;
 }
 
 .close-btn:hover {
