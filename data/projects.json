@@ -59,61 +59,64 @@
   },
   {
     "id": "health-wellness-data-integration",
-    "title": "Health & Wellness (H&W) Data Platform",
-    "desc": "Contributed to the modernization of the Kroger Health & Wellness data platform, moving legacy Databricks, Data Vault 2.0, and Azure Synapse workloads toward a Snowflake Medallion architecture. The platform uses a metadata-driven, event-driven ingestion framework to support governed healthcare analytics.",
+    "title": "Health & Wellness (H&W) — Snowflake Platform Modernization",
+    "desc": "Contributed to the modernization of Kroger's healthcare analytics platform from a legacy Azure Databricks, Data Vault 2.0, and Synapse architecture toward Snowflake Medallion Architecture. The platform brings pharmacy, clinical, care-management, and related healthcare data into governed analytical layers.",
     "highlights": [
-      "Worked with the Snowflake Medallion architecture across Bronze, Silver, Gold, and downstream reporting layers",
-      "Supported the Enterprise Data Ingestion Framework (EDIF) using Azure storage events and Snowpipe auto-ingest",
-      "Used Snowflake Streams, Tasks, and SQL transformations for incremental processing and historization",
-      "Worked with data ingestion and transformation patterns for multiple healthcare source systems",
-      "Contributed to modernization work associated with faster analytical query execution and lower platform run costs"
+      "Worked with a multi-source healthcare platform covering pharmacy (EPRN), clinical (TLC/eClinicalWorks), and care-management (AssureCare MedCompass) data domains",
+      "Worked with Azure Data Factory and ADLS Gen2 ingestion patterns, including Event Grid notifications and Snowpipe auto-ingest into Snowflake",
+      "Used Snowflake Bronze, Silver, and Gold processing patterns with Streams, Tasks, and stored procedures for incremental transformations and historization",
+      "Worked with Silver-layer SCD Type 2 processing and downstream Gold dimensional models",
+      "Supported data validation and modernization workflows for a platform reporting analytical query times reduced from 25+ minutes to under 3 minutes"
     ],
     "impact": {
-      "scale": "Multi-source healthcare data platform",
-      "accuracy": "Governed ingestion, validation, and historization patterns",
-      "volume": "Structured and semi-structured healthcare datasets",
-      "performance": "Modernized analytical workloads; project business case documented approximately $1.3M annual net savings"
+      "scale": "Multi-source healthcare analytics platform spanning pharmacy, clinical, and care-management domains",
+      "accuracy": "Incremental processing, validation, and historized data patterns",
+      "volume": "Enterprise healthcare datasets from multiple operational systems",
+      "performance": "Platform-level modernization business case documented approximately $1.3M annual net savings; analytical query times improved from 25+ minutes to under 3 minutes"
     },
     "architecture": {
       "flow": [
         "Healthcare Source Systems",
-        "Azure Data Lake Storage Gen2",
-        "Azure Event Grid + Queue Storage",
+        "Azure Data Factory / ADLS Gen2",
+        "Azure Event Grid",
         "Snowpipe Auto-Ingest",
-        "Snowflake Bronze → Silver → Gold",
-        "Analytics & Reporting"
+        "Snowflake Bronze",
+        "Streams / Tasks / Stored Procedures",
+        "Silver (SCD Type 2)",
+        "Gold / Reporting"
       ],
-      "description": "Source files land in Azure Data Lake Storage Gen2. Event notifications trigger Snowpipe auto-ingest into Snowflake landing tables, after which Streams, Tasks, and transformation procedures move data through the Medallion layers for analytics."
+      "description": "Operational healthcare sources are extracted and staged in ADLS Gen2. Event notifications support Snowpipe ingestion into Snowflake Bronze, followed by incremental Bronze-to-Silver processing and Silver-to-Gold transformations for analytics and reporting."
     },
     "tech": [
       "Snowflake",
-      "Azure Data Lake Storage Gen2",
+      "Azure Data Factory",
+      "ADLS Gen2",
       "Azure Event Grid",
-      "Azure Queue Storage",
       "Snowpipe",
       "Streams & Tasks",
-      "SQL",
+      "Snowflake SQL",
+      "Stored Procedures",
+      "SCD Type 2",
       "Databricks"
     ],
     "features": [
-      "Snowflake Medallion architecture",
-      "Metadata-driven Enterprise Data Ingestion Framework",
-      "Event-driven ingestion using Azure Event Grid and Snowpipe",
-      "Incremental processing using Streams and Tasks",
-      "Historized Silver-layer data using SCD Type 2 patterns",
-      "Audit, validation, and operational monitoring patterns"
+      "Healthcare multi-source integration",
+      "Event-driven file ingestion",
+      "Snowflake Medallion Architecture",
+      "Incremental processing with Streams and Tasks",
+      "Silver-layer historization using SCD Type 2",
+      "Gold-layer dimensional models and reporting"
     ],
     "challenges": [
-      "Modernizing legacy multi-stage data pipelines",
-      "Supporting heterogeneous healthcare source systems",
-      "Improving ingestion resilience and reducing processing latency",
-      "Maintaining data quality and historical traceability"
+      "Modernizing a multi-stage legacy Data Vault and Synapse architecture",
+      "Integrating heterogeneous pharmacy, clinical, and care-management sources",
+      "Maintaining historical accuracy and data quality during migration"
     ],
     "solutions": [
-      "Adopted raw landing and Medallion transformation layers in Snowflake",
-      "Used event notifications and Snowpipe for automated file ingestion",
-      "Applied Streams, Tasks, and SQL-based processing for incremental changes",
-      "Introduced standardized ingestion, validation, and historization patterns"
+      "Used standardized ADLS-to-Snowflake ingestion patterns",
+      "Applied event notifications and Snowpipe for automated loading",
+      "Used Streams, Tasks, and SQL procedures for incremental transformations and historization",
+      "Applied validation and reconciliation during modernization"
     ],
     "image": "snowpipe",
     "category": [
@@ -124,56 +127,63 @@
   },
   {
     "id": "campaign-data-integration-platform",
-    "title": "Bullseye Data Migration Project",
-    "desc": "Worked on retail campaign data engineering and migration workflows supporting the Bullseye campaign platform. The work involved moving and preparing campaign, customer, and audience datasets across Azure and Snowflake-based processing environments for downstream campaign analytics.",
+    "title": "84.51° Campaign Ecosystem — Bullseye & Campaign Data Workflows",
+    "desc": "Worked within the Kroger / 84.51° campaign data ecosystem, where campaign creation, audience targeting, execution, exposure collection, measurement, and reporting span platforms including Prism, Bullseye, Salesforce, Azure Data Factory, Databricks, and Azure Data Lake. The ecosystem combines Oracle-based campaign data with Azure-based batch processing and downstream analytics.",
     "highlights": [
-      "Supported campaign data ingestion and migration workflows for the Bullseye platform",
-      "Worked with campaign, customer, audience, and sales-related datasets",
-      "Used Azure Data Factory and Databricks within data movement and transformation workflows",
-      "Worked with Snowflake SQL and incremental processing patterns for analytical datasets",
-      "Supported data validation and production workflow reliability"
+      "Worked with campaign and audience data flows connecting Prism and Bullseye, including campaign metadata, offers, targeting identifiers, and audience history",
+      "Reviewed end-to-end lifecycle patterns spanning campaign intake, approval, audience targeting, partner delivery, email execution, exposure collection, measurement, and reporting",
+      "Worked with Azure Data Factory orchestration and Databricks processing for campaign exposure and measurement workflows",
+      "Worked with ADLS-based data movement and Parquet datasets across campaign processing stages",
+      "Reviewed data-quality and reliability patterns including schema validation, null and duplicate checks, idempotent runs, late-arriving data, restatements, and pipeline recovery"
     ],
     "impact": {
-      "scale": "Enterprise retail campaign data workflows",
-      "accuracy": "Data validation across migration and processing stages",
-      "volume": "Campaign, customer, and audience datasets",
-      "performance": "Supported repeatable ingestion and transformation workflows"
+      "scale": "Cross-platform campaign lifecycle spanning intake, audience, execution, measurement, and reporting",
+      "accuracy": "Campaign metadata, audience, exposure, and measurement validation patterns",
+      "volume": "Campaign, household, offer, exposure, and performance datasets",
+      "performance": "Supported reliable batch-oriented data workflows and downstream campaign analytics"
     },
     "architecture": {
       "flow": [
-        "Campaign & Customer Sources",
+        "Prism Campaign Intake",
+        "RabbitMQ / PBIS Integration",
+        "Bullseye (Oracle)",
+        "Campaign & Audience Data",
         "Azure Data Lake",
-        "Azure Data Factory",
-        "Databricks Processing",
-        "Snowflake",
-        "Campaign Analytics"
+        "ADF Orchestration",
+        "Databricks / EDA & Measurement",
+        "ADLS Parquet Outputs / Reporting Views"
       ],
-      "description": "Campaign-related data is ingested through Azure-based pipelines, processed using Databricks where required, and made available in Snowflake for downstream campaign analytics and reporting."
+      "description": "Campaign metadata moves from Prism through the Prism-Bullseye integration into Bullseye's Oracle data store. Campaign, audience, and execution data feed Azure-based ingestion and processing workflows, with ADF orchestrating Databricks transformations and downstream measurement and reporting outputs."
     },
     "tech": [
-      "Snowflake",
+      "Oracle",
       "Azure Data Factory",
-      "Azure Data Lake",
+      "Azure Data Lake Storage",
       "Databricks",
+      "Apache Spark",
+      "Parquet",
       "SQL",
-      "Python"
+      "Python",
+      "Salesforce",
+      "Snowflake"
     ],
     "features": [
-      "Campaign data migration and ingestion",
-      "Azure Data Factory orchestration",
-      "Databricks-based data processing",
-      "Snowflake data transformation and analytics",
-      "Data validation and production support"
+      "Campaign metadata and audience data integration",
+      "ADF-orchestrated batch processing",
+      "Databricks transformations for exposure and measurement datasets",
+      "Data-quality validation and duplicate handling",
+      "Idempotent processing and restatement patterns",
+      "Campaign measurement and reporting data preparation"
     ],
     "challenges": [
-      "Coordinating datasets across interconnected campaign workflows",
-      "Maintaining consistency during data migration",
-      "Supporting reliable processing for downstream campaign use cases"
+      "Coordinating data across multiple campaign platforms and operational teams",
+      "Maintaining consistency across campaign, audience, and exposure datasets",
+      "Handling late-arriving data, reprocessing, and pipeline failures"
     ],
     "solutions": [
-      "Used orchestrated Azure data pipelines for repeatable data movement",
-      "Applied transformation and validation steps before downstream consumption",
-      "Supported troubleshooting and recovery of production workflows"
+      "Used orchestrated batch workflows for repeatable processing",
+      "Applied schema, null, duplicate, and completeness checks",
+      "Used run tracking, partition-aware processing, and restatement patterns to support controlled reprocessing"
     ],
     "image": "campaign",
     "category": [
@@ -184,59 +194,63 @@
   },
   {
     "id": "stratum-retail-analytics",
-    "title": "Enterprise Retail Analytics Platform (Stratum)",
-    "desc": "Worked within the Kroger and 84.51° retail analytics ecosystem supporting Stratum, a Snowflake-centered platform for large-scale retail and shopper transaction analytics. The platform uses dimensional models, historical dimensions, and workload-specific performance optimization. My project exposure includes data modelling and performance patterns rather than sole ownership of platform design.",
+    "title": "Stratum — Enterprise Retail & Shopper Analytics Platform",
+    "desc": "Worked within the 84.51° Stratum retail analytics ecosystem, a Snowflake-centered platform that transforms Kroger first-party loyalty and point-of-sale data into shopper, product, store, and category insights. The platform uses large transaction fact tables, dimensional models, historized dimensions, and workload-aware query optimization to support analytics and client reporting.",
     "highlights": [
-      "Worked with Snowflake retail data warehouse concepts supporting shopper, product, store, household, and transaction analytics",
-      "Worked with the platform’s large transaction fact-table structures, including an 80B+ row transaction item fact table",
-      "Worked with dimensional modelling and SCD Type 2 historization concepts",
-      "Reviewed Snowflake performance practices including clustering and query optimization for high-volume fact data",
-      "Supported retail data engineering workflows across ingestion, transformation, and analytics layers"
+      "Worked with the Stratum data warehouse concepts supporting shopper, household, loyalty card, product, store, calendar, and transaction analytics",
+      "Reviewed transaction-level modelling patterns around TRANSACTION_ITEM_FCT, a platform fact table documented at approximately 80B+ rows",
+      "Worked with dimensional modelling, surrogate keys, star-schema structures, and SCD Type 2 dimension history",
+      "Reviewed Snowflake micro-partition pruning and clustering strategy, including clustering on fiscal_week_id and modality_code for high-volume transaction data",
+      "Explored the Stratum 2.0 / InsightsOS architecture and its Snowflake, Azure, Databricks, and analytics-consumption components"
     ],
     "impact": {
-      "scale": "Large-scale retail and shopper analytics platform",
-      "accuracy": "Historized dimensions and consistent analytical modelling",
-      "volume": "Platform includes an 80B+ row transaction fact table",
-      "performance": "Clustering and query optimization patterns for high-volume Snowflake workloads"
+      "scale": "Enterprise retail analytics platform with an approximately 80B+ row transaction item fact table",
+      "accuracy": "Dimensional models and historized dimensions support consistent historical analysis",
+      "volume": "Kroger first-party shopper, loyalty, product, store, and point-of-sale transaction data",
+      "performance": "Workload-aware clustering and micro-partition pruning support large-scale analytical queries"
     },
     "architecture": {
       "flow": [
-        "Retail & POS Data Sources",
-        "Cloud Data Ingestion",
-        "Snowflake Data Warehouse",
-        "Dimensions & Transaction Fact Models",
-        "Insights & Reporting"
+        "Kroger POS / Loyalty / Product / Store Sources",
+        "Azure Data Lake / Cloud Landing",
+        "Snowflake Ingestion & Staging",
+        "Fact & Dimension Models",
+        "InsightsOS / Analytics Layer",
+        "Power BI / Data Sharing / Reporting"
       ],
-      "description": "Retail transaction and reference data are ingested into the cloud data platform, modelled in Snowflake using dimensional and historized structures, and consumed by downstream insights and reporting workloads."
+      "description": "Retail point-of-sale and reference data are landed in cloud storage, ingested and staged for Snowflake modelling, then organized into transaction facts and dimensional structures for analytics, reporting, and data sharing."
     },
     "tech": [
       "Snowflake",
       "SQL",
+      "Azure",
+      "ADLS Gen2",
+      "Databricks",
       "Dimensional Modelling",
       "Star Schema",
       "SCD Type 2",
+      "Surrogate Keys",
       "Clustering",
-      "Query Optimization",
-      "Azure",
-      "Databricks"
+      "Micro-Partition Pruning",
+      "Query Optimization"
     ],
     "features": [
-      "Retail transaction analytics",
-      "Dimensional modelling and star-schema concepts",
-      "SCD Type 2 historical dimension patterns",
-      "Large-scale transaction fact-table processing",
-      "Snowflake clustering and query performance optimization",
+      "Retail and shopper transaction analytics",
+      "Large-scale transaction fact modelling",
+      "Dimensional modelling and surrogate-key relationships",
+      "SCD Type 2 historical dimensions",
+      "Snowflake clustering and query-pruning concepts",
       "Analytics and reporting data preparation"
     ],
     "challenges": [
-      "Working with high-volume transaction-level datasets",
-      "Maintaining historical accuracy in changing dimensions",
-      "Supporting analytical query performance at scale"
+      "Handling very high-volume transaction-level data",
+      "Preserving historical accuracy as product, store, and shopper attributes change",
+      "Maintaining analytical performance across flexible query patterns"
     ],
     "solutions": [
-      "Applied dimensional modelling concepts for analytical workloads",
-      "Used SCD Type 2 patterns to preserve dimension history",
-      "Considered clustering and query access patterns for large fact tables"
+      "Used dimensional modelling principles to organize facts and dimensions",
+      "Applied SCD Type 2 patterns to preserve historical dimension versions",
+      "Considered query filters and clustering keys to improve micro-partition pruning"
     ],
     "image": "Azure_Data_Engineering_Tools",
     "category": [
