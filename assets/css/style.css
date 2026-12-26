@@ -2493,6 +2493,11 @@ body.dark .work .box:hover {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* Keep project technology labels readable on the dark project cards. */
+.work .tech span {
+  color: #ffffff;
+}
+
 
 .modal-content .tech {
   display: flex;
