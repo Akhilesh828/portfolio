@@ -75,6 +75,8 @@ function loadParticles(color) {
 }
 
 function initParticles() {
+  if (typeof window.particlesJS !== "function" || !document.getElementById("particles-js")) return;
+
   const isDark = document.body.classList.contains("dark");
 
   if (isDark) {
