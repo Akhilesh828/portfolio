@@ -75,6 +75,7 @@ function loadParticles(color) {
 }
 
 function initParticles() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (typeof window.particlesJS !== "function" || !document.getElementById("particles-js")) return;
 
   const isDark = document.body.classList.contains("dark");
