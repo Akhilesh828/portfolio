@@ -77,13 +77,13 @@ document.addEventListener("DOMContentLoaded", () => {
   handleScroll();
 
   /* ================= SMOOTH SCROLL ================= */
-  document.querySelectorAll('a[href*="#"]').forEach(anchor => {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href || href === "#") return;
       e.preventDefault();
 
       const headerHeight = document.querySelector("header")?.offsetHeight || 0;
-      const href = this.getAttribute("href");
-      if (!href || !href.startsWith("#")) return;
 
       const target = document.getElementById(href.slice(1));
 
@@ -204,6 +204,7 @@ function openProjectModal(project) {
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-labelledby", "project-modal-title");
+  modal.setAttribute("aria-hidden", "false");
 
   modal.innerHTML = `
     <div class="modal-content">
@@ -289,7 +290,13 @@ function openProjectModal(project) {
 
   // Close controls support both pointer and keyboard interaction.
   const closeButton = modal.querySelector(".close-btn");
-  const closeModal = () => modal.classList.remove("active");
+  const previousFocus = document.activeElement;
+  const closeModal = () => {
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+  };
+  closeButton?.focus();
 
   closeButton?.addEventListener("click", closeModal);
   closeButton?.addEventListener("keydown", event => {
