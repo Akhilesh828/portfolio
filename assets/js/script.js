@@ -122,19 +122,27 @@ function showProjects(projects) {
   if (!projectsContainer || !Array.isArray(projects)) return;
 
   const visibleProjects = projects
+    .filter(project => project && typeof project === "object" && !Array.isArray(project))
     .slice(0, 5)
-    .filter(project => !project.category?.includes("android"));
+    .filter(project => !Array.isArray(project.category) || !project.category.includes("android"));
 
   const projectHTML = visibleProjects
     .map((project, index) => {
 
       const title = project.title || "Project";
-      const highlights = project.highlights?.slice(0, 2) || [];
-      const tech = project.tech || [];
+      const highlights = Array.isArray(project.highlights)
+        ? project.highlights.filter(item => typeof item === "string").slice(0, 2)
+        : [];
+      const tech = Array.isArray(project.tech)
+        ? project.tech.filter(item => typeof item === "string")
+        : [];
+      const categories = Array.isArray(project.category)
+        ? project.category.filter(item => typeof item === "string")
+        : [];
 
       return `
         <div class="box tilt"
-             data-category="${project.category?.join(" ") || 'all'}">
+             data-category="${categories.join(" ") || 'all'}">
 
           <img src="./assets/images/projects/${project.image}.png" alt="${title}" loading="lazy" decoding="async" />
 
@@ -686,10 +694,16 @@ fetch("./data/skills.json")
       throw new Error("Experience container is missing or experience data is invalid.");
     }
 
-    const experienceHTML = data.map(exp => {
+    const experienceHTML = data
+      .filter(exp => exp && typeof exp === "object" && !Array.isArray(exp))
+      .map(exp => {
       const sideClass = exp.side === "right" ? "right" : "left";
-      const tech = Array.isArray(exp.tech) ? exp.tech : [];
-      const points = Array.isArray(exp.points) ? exp.points : [];
+      const tech = Array.isArray(exp.tech)
+        ? exp.tech.filter(item => typeof item === "string")
+        : [];
+      const points = Array.isArray(exp.points)
+        ? exp.points.filter(point => point && typeof point === "object" && !Array.isArray(point))
+        : [];
 
       return `
         <div class="container ${sideClass}">
