@@ -522,6 +522,9 @@ profileImg?.addEventListener("click", () => {
 const buttons = document.querySelectorAll(".btn");
 
 buttons.forEach(btn => {
+  // Avoid pointer-driven movement and ripple effects for reduced-motion users.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   let currentX = 0;
   let currentY = 0;
   let targetX = 0;
