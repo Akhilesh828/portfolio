@@ -94,10 +94,8 @@
       "Azure Event Grid",
       "Snowpipe",
       "Streams & Tasks",
-      "Snowflake SQL",
       "Stored Procedures",
-      "SCD Type 2",
-      "Databricks"
+      "SCD Type 2"
     ],
     "features": [
       "Healthcare multi-source integration",
@@ -211,12 +209,8 @@
       "ADLS Gen2",
       "Databricks",
       "Dimensional Modelling",
-      "Star Schema",
       "SCD Type 2",
-      "Surrogate Keys",
-      "Clustering",
-      "Micro-Partition Pruning",
-      "Query Optimization"
+      "Clustering"
     ],
     "features": [
       "Retail and shopper transaction analytics",
