@@ -50,7 +50,7 @@
       "Used reconciliation queries and comparison checks to validate migrated data",
       "Standardized repeatable ingestion and migration steps"
     ],
-    "image": "Oracle_to_snowflake",
+    "image": "oracle-snowflake-migration",
     "category": [
       "snowflake",
       "aws",
@@ -116,7 +116,7 @@
       "Used Streams, Tasks, and SQL procedures for incremental transformations and historization",
       "Applied validation and reconciliation during modernization"
     ],
-    "image": "snowpipe",
+    "image": "hw-medallion-modernization",
     "category": [
       "azure",
       "snowflake",
@@ -167,7 +167,7 @@
       "Reviewed platform workflow dependencies and migration touchpoints",
       "Used data validation and investigation to support reliable transition activities"
     ],
-    "image": "campaign",
+    "image": "dart-platform-transition",
     "category": [
       "azure",
       "snowflake",
@@ -230,7 +230,7 @@
       "Applied SCD Type 2 patterns to preserve historical dimension versions",
       "Considered query filters and clustering keys to improve micro-partition pruning"
     ],
-    "image": "Azure_Data_Engineering_Tools",
+    "image": "stratum-retail-analytics",
     "category": [
       "snowflake",
       "azure",
