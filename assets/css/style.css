@@ -4758,3 +4758,41 @@ body.dark .certification-grid li { border-color: rgba(0, 234, 255, 0.18); }
   .certification-grid { grid-template-columns: 1fr; gap: 1rem; }
   .certification-grid li { min-height: 0; font-size: 1.5rem; }
 }
+
+
+/* CERTIFICATION CARD POLISH */
+.certification-section .heading {
+  margin-bottom: 1.8rem;
+}
+.certification-intro {
+  margin-top: 0;
+  margin-bottom: 3.4rem;
+}
+.certification-grid li {
+  gap: 1.6rem;
+}
+.certification-grid li::before {
+  content: none !important;
+  display: none !important;
+}
+.certification-provider-logo {
+  flex: 0 0 2.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-right: 0.2rem;
+}
+body.dark .certification-provider-logo[src*="github"] {
+  filter: invert(1);
+}
+.microsoft-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.microsoft-logo i:nth-child(1) { background: #f25022; }
+.microsoft-logo i:nth-child(2) { background: #7fba00; }
+.microsoft-logo i:nth-child(3) { background: #00a4ef; }
+.microsoft-logo i:nth-child(4) { background: #ffb900; }
