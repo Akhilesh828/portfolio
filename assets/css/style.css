@@ -5741,3 +5741,136 @@ body.dark .experience .content:hover {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   CONTACT — LUXURY GLASSMORPHISM (DARK MODE)
+   ========================================================= */
+
+body.dark .contact .container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(0, 234, 255, .15), transparent 38%),
+    radial-gradient(ellipse at 92% 92%, rgba(255, 123, 0, .13), transparent 42%),
+    linear-gradient(135deg, rgba(24, 35, 62, .82), rgba(5, 12, 29, .78));
+  border: 1px solid rgba(125, 224, 239, .24);
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, .48),
+    0 0 32px rgba(0, 210, 235, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -1px 0 rgba(255, 255, 255, .035);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+
+body.dark .contact .container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+      rgba(255, 255, 255, .09),
+      transparent 24%,
+      transparent 72%,
+      rgba(0, 234, 255, .045));
+  opacity: .75;
+  z-index: -1;
+}
+
+body.dark .contact .container:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 234, 255, .34);
+  box-shadow:
+    0 34px 85px rgba(0, 0, 0, .55),
+    0 0 38px rgba(0, 234, 255, .14),
+    0 0 24px rgba(255, 123, 0, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+body.dark .contact .image-box img {
+  filter:
+    drop-shadow(0 22px 42px rgba(0, 0, 0, .48))
+    drop-shadow(0 0 24px rgba(0, 234, 255, .34))
+    drop-shadow(0 0 12px rgba(255, 123, 0, .12));
+}
+
+body.dark .field input,
+body.dark .field textarea {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .035));
+  border: 1px solid rgba(166, 190, 220, .19);
+  color: #f3f7ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 7px 18px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+body.dark .field input::placeholder,
+body.dark .field textarea::placeholder {
+  color: rgba(203, 215, 235, .48);
+}
+
+body.dark .field label {
+  color: rgba(203, 215, 235, .68);
+}
+
+body.dark .field input:focus,
+body.dark .field textarea:focus {
+  border-color: rgba(0, 234, 255, .68);
+  box-shadow:
+    0 0 0 3px rgba(0, 234, 255, .10),
+    0 0 22px rgba(0, 234, 255, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+body.dark .field input:focus + label,
+body.dark .field input:not(:placeholder-shown) + label,
+body.dark .field textarea:focus + label,
+body.dark .field textarea:not(:placeholder-shown) + label {
+  color: #65eafa;
+  background: #101a31;
+}
+
+body.dark .field i {
+  color: #ff9b45;
+  text-shadow: 0 0 12px rgba(255, 123, 0, .30);
+}
+
+body.dark .field input:focus ~ i,
+body.dark .field textarea:focus ~ i {
+  color: #55e8f5;
+  text-shadow: 0 0 14px rgba(0, 234, 255, .42);
+}
+
+body.dark .button-area button {
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow:
+    0 12px 28px rgba(255, 123, 0, .25),
+    0 0 22px rgba(0, 234, 255, .13),
+    inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+body.dark .button-area button:hover {
+  box-shadow:
+    0 16px 34px rgba(255, 123, 0, .34),
+    0 0 30px rgba(0, 234, 255, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dark .contact .container,
+  body.dark .contact .image-box img,
+  body.dark .button-area button {
+    transition: none;
+  }
+  body.dark .contact .container:hover,
+  body.dark .contact .image-box img:hover,
+  body.dark .button-area button:hover {
+    transform: none;
+  }
+}
