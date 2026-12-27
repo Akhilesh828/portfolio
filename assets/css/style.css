@@ -2005,20 +2005,21 @@ body.dark .tags span {
 /* xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
 
 
-/* SECTION */
+/* =========================================================
+   EDUCATION SECTION — REFINED GLASS CARDS
+   ========================================================= */
+
 .education {
   background: var(--bg-section);
   position: relative;
+  isolation: isolate;
 }
 
-/* HEADING */
 .education .heading i,
 .education .heading span {
   color: var(--education-accent);
 }
 
-
-/* QUOTE */
 .education .qoute {
   text-align: center;
   font-size: 1.6rem;
@@ -2027,213 +2028,228 @@ body.dark .tags span {
   font-style: italic;
 }
 
-
-/* CONTAINER */
 .education .box-container {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2.2rem;
   margin-top: 3rem;
   align-items: center;
 }
 
-/* CARD */
 .education .box {
   display: flex;
   align-items: center;
-  gap: 2rem;
-
-  width: 80%;
-  padding: 1.8rem;
-
-  border-radius: 18px;
-
+  gap: 2.4rem;
+  width: min(80%, 1050px);
+  padding: 2rem 2.2rem;
+  border-radius: 16px;
   position: relative;
   overflow: hidden;
-
-  /* 🔥 REAL GLASS */
-  background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.12),
-      rgba(255, 255, 255, 0.02));
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
+  isolation: isolate;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.48));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-
-  transition: 0.4s ease;
+    0 10px 28px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .education .box::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-
-  background: linear-gradient(135deg,
-      rgba(255, 123, 0, 0.6),
-      rgba(0, 234, 255, 0.6));
-
-  filter: blur(12px);
-  opacity: 0.25;
-
+  inset: 0;
   z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+      rgba(255, 123, 0, 0.12),
+      transparent 34%,
+      rgba(0, 234, 255, 0.08));
+  opacity: 0.8;
 }
 
 .education .box::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-
-  background: linear-gradient(120deg,
-      rgba(255, 255, 255, 0.15),
-      transparent 40%);
-
+  top: 0;
+  left: 8%;
+  width: 34%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
   pointer-events: none;
 }
 
-/* HOVER */
 .education .box:hover {
-  transform: translateY(-6px) scale(1.01);
-
+  transform: translateY(-4px);
+  border-color: rgba(255, 123, 0, 0.28);
   box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.4),
-    0 0 25px rgba(255, 123, 0, 0.3),
-    0 0 40px rgba(0, 234, 255, 0.2);
+    0 18px 38px rgba(15, 23, 42, 0.13),
+    0 0 20px rgba(255, 123, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-/* IMAGE */
 .education .box .image {
   flex: 0 0 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .education .box img {
+  display: block;
   width: 160px;
-  height: 110px;
-
-  border-radius: 12px;
+  height: 112px;
+  border-radius: 10px;
   object-fit: cover;
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  filter:
-    brightness(0.95) contrast(1.05) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-
-  transition: 0.3s ease;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .education .box:hover img {
-  transform: scale(1.05);
+  transform: scale(1.025);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
-/* CONTENT */
 .education .box .content {
   flex: 1;
+  min-width: 0;
   padding: 0;
+  text-align: left;
 }
 
-
-/* TITLE */
 .education .box .content h3 {
-  color: var(--secondary-dark);
-
-  text-shadow: 0 0 8px rgba(0, 234, 255, 0.3);
+  color: var(--text-main);
+  font-size: 1.9rem;
+  line-height: 1.45;
+  font-weight: 700;
+  text-shadow: none;
 }
 
-/* TEXT */
 .education .box .content p {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   color: var(--text-muted);
-  margin-top: 0.3rem;
+  margin-top: 0.45rem;
+  line-height: 1.55;
 }
 
-
-/* DATE */
 .education .box .content h4 {
-  margin-top: 0.8rem;
-
-  display: inline-block;
-
-  font-size: 1.2rem;
-  font-weight: 600;
-
-  color: var(--primary);
-
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-
-  background: linear-gradient(135deg,
-      rgba(255, 123, 0, 0.25),
-      rgba(255, 123, 0, 0.1));
-
-  backdrop-filter: blur(10px);
-
-  border: 1px solid rgba(255, 123, 0, 0.3);
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 123, 0, 0.25);
+  background: rgba(255, 123, 0, 0.09);
+  color: #c45d00;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.02rem;
 }
 
 body.dark .education .box {
-  background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.06),
-      rgba(255, 255, 255, 0.01));
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
+  background: linear-gradient(120deg,
+      rgba(15, 23, 42, 0.88),
+      rgba(15, 23, 42, 0.68));
+  border-color: rgba(148, 163, 184, 0.16);
   box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.8);
+    0 14px 34px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* ================= MOBILE ================= */
-
-@media screen and (max-width: 600px) {
-
-  .education .box-container .box {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .education .box-container .box .image {
-    width: 100%;
-    height: var(--education-img-height-sm);
-  }
-
-  .education .box-container .box .content {
-    padding: var(--education-padding-sm);
-    align-items: flex-start;
-  }
-
-  .education .box-container .box .content h3,
-  .education .box-container .box .content p,
-  .education h4 {
-    text-align: left;
-    margin-left: 0;
-  }
-
-  .education h4 {
-    margin: var(--education-gap-sm) 0 0 0;
-  }
+body.dark .education .box::before {
+  background: linear-gradient(115deg,
+      rgba(255, 123, 0, 0.09),
+      transparent 36%,
+      rgba(0, 234, 255, 0.11));
 }
 
-@media (max-width: 768px) {
+body.dark .education .box:hover {
+  border-color: rgba(0, 234, 255, 0.3);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(0, 234, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+body.dark .education .box .content h4 {
+  color: #ffb36b;
+  background: rgba(255, 123, 0, 0.12);
+  border-color: rgba(255, 123, 0, 0.25);
+}
+
+body.dark .education .box img {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+@media screen and (max-width: 768px) {
   .education .box {
+    width: 90%;
     flex-direction: column;
+    gap: 1.4rem;
     text-align: center;
   }
 
   .education .box .image {
     flex: none;
+    width: 100%;
   }
 
   .education .box img {
-    width: 100%;
+    width: min(100%, 360px);
     height: 180px;
+  }
+
+  .education .box .content {
+    width: 100%;
+    text-align: center;
   }
 }
 
+@media screen and (max-width: 600px) {
+  .education .box-container .box {
+    width: 100%;
+    padding: 1.6rem;
+  }
+
+  .education .box-container .box .image {
+    height: auto;
+  }
+
+  .education .box-container .box .content {
+    padding: 0.4rem 0.2rem;
+    align-items: center;
+  }
+
+  .education .box-container .box .content h3,
+  .education .box-container .box .content p {
+    text-align: center;
+  }
+
+  .education .box .content h3 {
+    font-size: 1.7rem;
+  }
+
+  .education .box .content h4 {
+    margin: 0.9rem auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education .box,
+  .education .box img {
+    transition: none;
+  }
+
+  .education .box:hover,
+  .education .box:hover img {
+    transform: none;
+  }
+}
 
 
 /* =========================================================
