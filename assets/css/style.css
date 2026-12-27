@@ -6572,3 +6572,85 @@ body.dark .about .content > p:nth-of-type(3) {
     transition: none;
   }
 }
+
+
+/* ABOUT TECHNOLOGY CHIPS — icon-led frosted glass finish */
+.about .hero-impact .tech-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 3.8rem;
+  padding: .75rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 123, 0, .22);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,247,240,.58));
+  color: #344256;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow:
+    5px 5px 12px rgba(148, 163, 184, .13),
+    -4px -4px 10px rgba(255,255,255,.82),
+    inset 0 1px 0 rgba(255,255,255,.92);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.about .hero-impact .tech-chip i {
+  color: #e87516;
+  font-size: 1.55rem;
+  line-height: 1;
+  transition: color .22s ease, transform .22s ease;
+}
+
+.about .hero-impact .tech-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 180, 210, .42);
+  box-shadow:
+    0 9px 18px rgba(0, 160, 190, .10),
+    0 0 0 2px rgba(0, 190, 220, .045),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.about .hero-impact .tech-chip:hover i {
+  color: #079bb1;
+  transform: scale(1.08);
+}
+
+body.dark .about .hero-impact .tech-chip {
+  border-color: rgba(0, 234, 255, .22);
+  background: linear-gradient(145deg, rgba(25, 52, 74, .88), rgba(9, 27, 48, .82));
+  color: #d8e9f2;
+  box-shadow:
+    5px 5px 13px rgba(0,0,0,.23),
+    -3px -3px 10px rgba(255,255,255,.025),
+    inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+body.dark .about .hero-impact .tech-chip i {
+  color: #70eaf5;
+}
+
+body.dark .about .hero-impact .tech-chip:hover {
+  border-color: rgba(0, 234, 255, .52);
+  box-shadow:
+    0 10px 20px rgba(0,0,0,.25),
+    0 0 17px rgba(0,234,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+@media (max-width: 768px) {
+  .about .hero-impact .tech-chip {
+    min-height: 3.6rem;
+    padding: .7rem 1.1rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .hero-impact .tech-chip,
+  .about .hero-impact .tech-chip i {
+    transition: none;
+  }
+}
