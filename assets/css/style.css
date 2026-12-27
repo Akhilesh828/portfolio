@@ -6654,3 +6654,163 @@ body.dark .about .hero-impact .tech-chip:hover {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   TECH STACK — PREMIUM GLASS REFINEMENT
+   Preserve all existing categories, labels and grid behavior.
+   ========================================================= */
+.skills {
+  position: relative;
+  isolation: isolate;
+}
+
+.skills .tech-stack {
+  align-items: stretch;
+  gap: 2.2rem;
+}
+
+.skills .stack-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2.35rem 2.25rem;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 123, 0, .10), transparent 52%),
+    linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(245, 248, 252, .58));
+  box-shadow:
+    0 16px 38px rgba(31, 41, 55, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .92),
+    inset 0 -1px 0 rgba(148, 163, 184, .08);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease;
+}
+
+.skills .stack-card::before {
+  inset: 0;
+  z-index: -1;
+  opacity: .16;
+  filter: blur(18px);
+}
+
+.skills .stack-card::after {
+  background: linear-gradient(118deg, rgba(255,255,255,.42), transparent 38%, transparent 76%, rgba(0,190,220,.045));
+  opacity: .8;
+}
+
+.skills .stack-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 123, 0, .30);
+  box-shadow:
+    0 22px 46px rgba(31, 41, 55, .14),
+    0 0 22px rgba(255, 123, 0, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .96);
+}
+
+.skills .stack-card h3 {
+  margin-bottom: 1.8rem;
+  color: #26364b;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.02em;
+}
+
+.skills .stack-card h3::after {
+  width: 3.8rem;
+  height: 3px;
+  margin-top: .8rem;
+  background: linear-gradient(90deg, #f97316, rgba(0, 190, 220, .72));
+}
+
+.skills .tags {
+  gap: .9rem;
+}
+
+.skills .tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: .62rem 1.2rem;
+  border: 1px solid rgba(255, 123, 0, .20);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,245,235,.62));
+  color: #59432e;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow:
+    3px 3px 9px rgba(148, 163, 184, .10),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+.skills .tags span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 170, 195, .38);
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(232,250,251,.82));
+  color: #176273;
+  box-shadow: 0 7px 15px rgba(0, 160, 190, .10), inset 0 1px 0 #fff;
+}
+
+body.dark .skills .stack-card {
+  border-color: rgba(133, 220, 239, .18);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 234, 255, .105), transparent 54%),
+    radial-gradient(ellipse at 100% 100%, rgba(255, 123, 0, .065), transparent 48%),
+    linear-gradient(145deg, rgba(19, 35, 61, .88), rgba(7, 17, 37, .84));
+  box-shadow:
+    0 19px 44px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 -1px 0 rgba(0, 234, 255, .035);
+}
+
+body.dark .skills .stack-card:hover {
+  border-color: rgba(0, 234, 255, .34);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, .34),
+    0 0 24px rgba(0, 234, 255, .09),
+    inset 0 1px 0 rgba(255, 255, 255, .13);
+}
+
+body.dark .skills .stack-card h3 {
+  color: #e6f4fb;
+}
+
+body.dark .skills .stack-card h3::after {
+  background: linear-gradient(90deg, #39d9ec, rgba(255, 123, 0, .78));
+}
+
+body.dark .skills .tags span {
+  border-color: rgba(0, 234, 255, .20);
+  background: linear-gradient(145deg, rgba(29, 58, 82, .82), rgba(10, 28, 49, .84));
+  color: #ccecf3;
+  box-shadow: 3px 3px 10px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+body.dark .skills .tags span:hover {
+  border-color: rgba(0, 234, 255, .45);
+  background: linear-gradient(145deg, rgba(29, 77, 94, .88), rgba(10, 39, 58, .92));
+  color: #8df2fb;
+  box-shadow: 0 7px 17px rgba(0,0,0,.22), 0 0 15px rgba(0,234,255,.10);
+}
+
+@media (max-width: 768px) {
+  .skills .tech-stack {
+    gap: 1.6rem;
+  }
+  .skills .stack-card {
+    padding: 2rem;
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills .stack-card,
+  .skills .tags span {
+    transition: none;
+  }
+}
