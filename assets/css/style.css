@@ -4796,3 +4796,145 @@ body.dark .certification-provider-logo[src*="github"] {
 .microsoft-logo i:nth-child(2) { background: #7fba00; }
 .microsoft-logo i:nth-child(3) { background: #00a4ef; }
 .microsoft-logo i:nth-child(4) { background: #ffb900; }
+
+
+/* =========================================================
+   NAVIGATION REFINEMENT — FLOATING GLASS PILL
+   Keeps the existing fixed navigation and mobile menu logic.
+   ========================================================= */
+
+:root {
+  --nav-glass-bg: rgba(255, 250, 244, 0.82);
+  --nav-glass-border: rgba(249, 115, 22, 0.12);
+  --nav-glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --nav-link-hover-bg: rgba(249, 115, 22, 0.09);
+  --nav-active-bg: rgba(249, 115, 22, 0.12);
+}
+
+body.dark {
+  --nav-glass-bg: rgba(7, 17, 31, 0.78);
+  --nav-glass-border: rgba(34, 211, 238, 0.16);
+  --nav-glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+  --nav-link-hover-bg: rgba(34, 211, 238, 0.10);
+  --nav-active-bg: rgba(34, 211, 238, 0.14);
+}
+
+header,
+header.scrolled {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: var(--header-height);
+  border-radius: 18px;
+  background: var(--nav-glass-bg);
+  border: 1px solid var(--nav-glass-border);
+  box-shadow: var(--nav-glass-shadow);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  opacity: 1;
+  transition: background 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+header .logo {
+  transition: color 0.2s ease;
+}
+
+.navbar ul li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border-bottom: 0 !important;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar ul li a:hover {
+  color: var(--secondary-dark);
+  background: var(--nav-link-hover-bg);
+  transform: translateY(-1px);
+}
+
+.navbar ul li a.active {
+  color: var(--primary);
+  background: var(--nav-active-bg);
+  border-bottom: 0 !important;
+}
+
+body.dark .navbar ul li a:hover {
+  color: var(--secondary-light);
+}
+
+body.dark .navbar ul li a.active {
+  color: var(--secondary);
+}
+
+#theme-toggle,
+#menu {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#theme-toggle:hover,
+#menu:hover {
+  color: var(--secondary-dark);
+  background: var(--nav-link-hover-bg);
+  transform: translateY(-1px);
+}
+
+body.dark #theme-toggle:hover,
+body.dark #menu:hover {
+  color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+  header,
+  header.scrolled {
+    top: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    border-radius: 16px;
+  }
+
+  .navbar {
+    top: 0;
+    right: -100%;
+    height: 100dvh;
+    border-radius: 20px 0 0 20px;
+    border: 1px solid var(--nav-glass-border);
+    background: var(--nav-glass-bg);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+  }
+
+  .navbar ul li a {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .navbar ul li a.active,
+  .navbar ul li a:hover {
+    border-bottom: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header,
+  .navbar ul li a,
+  #theme-toggle,
+  #menu {
+    transition: none;
+  }
+}
