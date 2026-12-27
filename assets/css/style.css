@@ -4796,3 +4796,203 @@ body.dark .certification-provider-logo[src*="github"] {
 .microsoft-logo i:nth-child(2) { background: #7fba00; }
 .microsoft-logo i:nth-child(3) { background: #00a4ef; }
 .microsoft-logo i:nth-child(4) { background: #ffb900; }
+
+
+/* =========================================================
+   HOME / HERO — REFINED VISUAL PASS
+   Scoped to the hero section only; layout and content remain intact.
+   ========================================================= */
+
+.home {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(255, 123, 0, 0.095), transparent 34%),
+    radial-gradient(ellipse at 8% 12%, rgba(255, 183, 120, 0.10), transparent 30%),
+    var(--bg-main);
+}
+
+.home::before {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.18), transparent 48%),
+    radial-gradient(ellipse at 82% 82%, rgba(255, 123, 0, 0.045), transparent 36%);
+  pointer-events: none;
+}
+
+.home .content {
+  position: relative;
+  max-width: 650px;
+}
+
+.home .content h2 {
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home .content h2 span {
+  display: inline-block;
+  color: var(--primary);
+  text-shadow: 0 8px 28px rgba(255, 123, 0, 0.13);
+}
+
+.home .content p {
+  line-height: 1.65;
+}
+
+.home .content p span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.home .content p .typing-text {
+  border-bottom: 2px solid rgba(255, 123, 0, 0.38);
+  padding-bottom: 0.12em;
+}
+
+.home .btn {
+  border-radius: 999px;
+  box-shadow:
+    0 9px 24px rgba(255, 123, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.home .btn:hover {
+  box-shadow:
+    0 12px 28px rgba(255, 123, 0, 0.22),
+    0 0 0 4px rgba(255, 123, 0, 0.07);
+}
+
+.home .image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.home .image::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(76%, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 123, 0, 0.16), rgba(255, 183, 120, 0.07) 52%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.home .image .profile-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.home .image img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.13));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.home .image img:hover {
+  background-color: transparent;
+  transform: translateY(-4px);
+  filter: drop-shadow(0 22px 34px rgba(255, 123, 0, 0.20));
+  box-shadow: none;
+}
+
+.home .socials {
+  margin-top: 2.6rem;
+}
+
+.home .social-icons a {
+  border: 1px solid rgba(255, 123, 0, 0.14);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.home .social-icons a:hover {
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.13);
+}
+
+/* Night theme: aqua atmosphere, same layout and portrait. */
+body.dark .home {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(0, 234, 255, 0.12), transparent 35%),
+    radial-gradient(ellipse at 8% 12%, rgba(0, 124, 240, 0.10), transparent 30%),
+    var(--bg-main);
+}
+
+body.dark .home::before {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.035), transparent 48%),
+    radial-gradient(ellipse at 82% 82%, rgba(0, 234, 255, 0.06), transparent 36%);
+}
+
+body.dark .home .content h2 span {
+  color: var(--secondary);
+  text-shadow: 0 8px 28px rgba(0, 234, 255, 0.16);
+}
+
+body.dark .home .content p span {
+  color: var(--secondary);
+}
+
+body.dark .home .content p .typing-text {
+  border-bottom-color: rgba(0, 234, 255, 0.42);
+}
+
+body.dark .home .image::before {
+  background: radial-gradient(circle, rgba(0, 234, 255, 0.19), rgba(0, 124, 240, 0.08) 52%, transparent 72%);
+}
+
+body.dark .home .image img {
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.28));
+}
+
+body.dark .home .image img:hover {
+  background-color: transparent;
+  filter: drop-shadow(0 22px 34px rgba(0, 234, 255, 0.22));
+  box-shadow: none;
+}
+
+body.dark .home .social-icons a {
+  border-color: rgba(0, 234, 255, 0.18);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Keep the existing stacked mobile hero; only tune spacing and scale. */
+@media (max-width: 768px) {
+  .home {
+    overflow: hidden;
+    padding-bottom: 4rem;
+  }
+
+  .home .content {
+    max-width: 100%;
+  }
+
+  .home .content h2 {
+    line-height: 1.2;
+  }
+
+  .home .image::before {
+    width: min(78%, 340px);
+  }
+
+  .home .socials {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .image img,
+  .home .social-icons a {
+    transition: none;
+  }
+}
