@@ -4735,14 +4735,15 @@ body.dark .about .content .certifications li::before {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .certification-grid li::before {
-  content: "\\f559";
+  content: "✓";
   position: absolute;
-  top: 1.55rem;
+  top: 1.35rem;
   left: 1.5rem;
   color: var(--primary);
-  font-family: "Font Awesome 5 Free";
-  font-size: 1.5rem;
-  font-weight: 900;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.55;
 }
 .certification-grid li:hover {
   transform: translateY(-2px);
