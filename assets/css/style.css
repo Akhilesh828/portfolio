@@ -4796,3 +4796,125 @@ body.dark .certification-provider-logo[src*="github"] {
 .microsoft-logo i:nth-child(2) { background: #7fba00; }
 .microsoft-logo i:nth-child(3) { background: #00a4ef; }
 .microsoft-logo i:nth-child(4) { background: #ffb900; }
+
+/* =========================================================
+   TECH STACK — REFINED CARD TREATMENT
+   Scoped to #skills; preserves the existing content and layout.
+   ========================================================= */
+
+#skills {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255, 123, 0, 0.045), transparent 34%),
+    var(--bg-section);
+}
+
+#skills .tech-stack {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+  align-items: stretch;
+}
+
+#skills .stack-card {
+  padding: 2.2rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 2px solid rgba(255, 123, 0, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+#skills .stack-card::before,
+#skills .stack-card::after {
+  content: none;
+}
+
+#skills .stack-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 123, 0, 0.34);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+}
+
+#skills .stack-card h3 {
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+  font-size: 1.65rem;
+  line-height: 1.45;
+  text-shadow: none;
+}
+
+#skills .tags {
+  gap: 0.75rem;
+}
+
+#skills .tags span {
+  padding: 0.55rem 1rem;
+  border-radius: 7px;
+  background: rgba(255, 123, 0, 0.075);
+  border: 1px solid rgba(255, 123, 0, 0.17);
+  color: #75400f;
+  box-shadow: none;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#skills .tags span:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 123, 0, 0.14);
+  border-color: rgba(255, 123, 0, 0.34);
+  box-shadow: none;
+}
+
+body.dark #skills {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(0, 234, 255, 0.055), transparent 36%),
+    var(--bg-section);
+}
+
+body.dark #skills .stack-card {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+  border-top-color: rgba(0, 234, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+body.dark #skills .stack-card:hover {
+  border-color: rgba(0, 234, 255, 0.34);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+}
+
+body.dark #skills .stack-card h3 {
+  color: var(--text-main);
+}
+
+body.dark #skills .tags span {
+  background: rgba(0, 234, 255, 0.075);
+  border-color: rgba(0, 234, 255, 0.18);
+  color: #bff7fb;
+}
+
+body.dark #skills .tags span:hover {
+  background: rgba(0, 234, 255, 0.14);
+  border-color: rgba(0, 234, 255, 0.34);
+  box-shadow: none;
+}
+
+@media (max-width: 992px) {
+  #skills .tech-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #skills .tech-stack {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  #skills .stack-card {
+    padding: 1.8rem;
+  }
+}
