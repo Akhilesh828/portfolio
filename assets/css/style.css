@@ -5874,3 +5874,60 @@ body.dark .button-area button:hover {
     transform: none;
   }
 }
+
+
+/* =========================================================
+   FUTURISTIC VISUAL SYSTEM — STEP 1: THEME FOUNDATION
+   Shared design tokens for the upcoming glass / neo refresh.
+   Existing section-specific styling remains in control.
+   ========================================================= */
+
+:root {
+  --fx-accent-orange: #ff7b00;
+  --fx-accent-cyan: #00eaff;
+  --fx-glass-day: rgba(255, 255, 255, .58);
+  --fx-glass-day-soft: rgba(255, 255, 255, .34);
+  --fx-glass-night: rgba(15, 27, 51, .62);
+  --fx-glass-night-soft: rgba(255, 255, 255, .045);
+  --fx-glass-border-day: rgba(255, 255, 255, .62);
+  --fx-glass-border-night: rgba(133, 220, 239, .20);
+  --fx-glass-blur: 22px;
+  --fx-shadow-day: 0 18px 45px rgba(30, 41, 59, .10);
+  --fx-shadow-night: 0 22px 55px rgba(0, 0, 0, .34);
+  --fx-glow-orange: 0 0 26px rgba(255, 123, 0, .13);
+  --fx-glow-cyan: 0 0 28px rgba(0, 234, 255, .13);
+  --fx-radius-panel: 22px;
+  --fx-radius-card: 16px;
+  --fx-motion: cubic-bezier(.2, .7, .2, 1);
+}
+
+body.dark {
+  --fx-glass-surface: var(--fx-glass-night);
+  --fx-glass-surface-soft: var(--fx-glass-night-soft);
+  --fx-glass-border: var(--fx-glass-border-night);
+  --fx-glass-shadow: var(--fx-shadow-night);
+}
+
+body:not(.dark) {
+  --fx-glass-surface: var(--fx-glass-day);
+  --fx-glass-surface-soft: var(--fx-glass-day-soft);
+  --fx-glass-border: var(--fx-glass-border-day);
+  --fx-glass-shadow: var(--fx-shadow-day);
+}
+
+/* Consistent keyboard focus and selection accents across the site. */
+::selection {
+  background: rgba(0, 234, 255, .24);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fx-motion: linear;
+  }
+}
