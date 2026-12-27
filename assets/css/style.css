@@ -4796,3 +4796,94 @@ body.dark .certification-provider-logo[src*="github"] {
 .microsoft-logo i:nth-child(2) { background: #7fba00; }
 .microsoft-logo i:nth-child(3) { background: #00a4ef; }
 .microsoft-logo i:nth-child(4) { background: #ffb900; }
+
+/* =========================================================
+   TECH STACK — SUBTLE POLISH
+   Preserve the original glass cards and layout.
+   ========================================================= */
+.skills .stack-card {
+  min-height: 100%;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.skills .stack-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 42px rgba(15, 23, 42, 0.18),
+    0 0 22px rgba(255, 123, 0, 0.16),
+    0 0 30px rgba(0, 234, 255, 0.12);
+}
+
+.skills .stack-card h3 {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  color: #243247;
+  font-size: 1.65rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+.skills .stack-card h3::after {
+  content: "";
+  display: block;
+  width: 2.8rem;
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f97316, rgba(0, 234, 255, 0.7));
+  opacity: 0.85;
+}
+
+.skills .tags {
+  gap: 0.85rem;
+}
+
+.skills .tags span {
+  padding: 0.55rem 1.15rem;
+  font-size: 1.18rem;
+  line-height: 1.45;
+  color: #563719;
+  border-color: rgba(255, 123, 0, 0.32);
+  box-shadow: 0 3px 9px rgba(255, 123, 0, 0.12);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.skills .tags span:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 123, 0, 0.32);
+  box-shadow: 0 6px 14px rgba(255, 123, 0, 0.17);
+}
+
+body.dark .skills .stack-card h3 {
+  color: #e8f1fa;
+}
+
+body.dark .skills .stack-card h3::after {
+  background: linear-gradient(90deg, #22d3ee, rgba(255, 123, 0, 0.72));
+}
+
+body.dark .skills .tags span {
+  color: #c8f7fb;
+  border-color: rgba(0, 234, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(0, 234, 255, 0.1);
+}
+
+body.dark .skills .tags span:hover {
+  background: rgba(0, 234, 255, 0.22);
+  box-shadow: 0 6px 15px rgba(0, 234, 255, 0.16);
+}
+
+@media (max-width: 600px) {
+  .skills .stack-card h3 {
+    font-size: 1.55rem;
+  }
+  .skills .tags span {
+    font-size: 1.15rem;
+  }
+}
+
