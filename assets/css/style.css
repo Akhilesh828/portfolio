@@ -5274,14 +5274,14 @@ body.dark .education .box .content h4::after {
       rgba(8, 15, 28, .02) 8%,
       rgba(8, 15, 28, .48) 38%,
       rgba(8, 15, 28, .94) 100%);
-  transform: none;
-  opacity: 1;
+  transform: translateY(100%);
+  opacity: 0;
   overflow: hidden;
-  transition: background .3s ease;
+  transition: transform .4s ease, opacity .4s ease, background .3s ease;
 }
 
 .work .box:hover .content {
-  transform: none;
+  transform: translateY(0);
   opacity: 1;
   background: linear-gradient(180deg,
       rgba(8, 15, 28, .04) 4%,
@@ -5428,6 +5428,8 @@ body.dark .work .box::before {
   .work .box .content {
     padding: 1.6rem;
     gap: .75rem;
+    transform: translateY(0);
+    opacity: 1;
   }
 
   .work .box .content h3 {
