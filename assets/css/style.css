@@ -5287,9 +5287,9 @@ body.dark .education .box .content h4::after {
   transform: translateY(0);
   opacity: 1;
   background: linear-gradient(180deg,
-      rgba(8, 15, 28, .04) 4%,
-      rgba(8, 15, 28, .62) 34%,
-      rgba(8, 15, 28, .97) 100%);
+      rgba(8, 15, 28, .10) 4%,
+      rgba(8, 15, 28, .74) 34%,
+      rgba(8, 15, 28, .98) 100%);
 }
 
 .work .box .content h3 {
