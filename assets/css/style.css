@@ -4796,3 +4796,187 @@ body.dark .certification-provider-logo[src*="github"] {
 .microsoft-logo i:nth-child(2) { background: #7fba00; }
 .microsoft-logo i:nth-child(3) { background: #00a4ef; }
 .microsoft-logo i:nth-child(4) { background: #ffb900; }
+
+
+/* =========================================================
+   ABOUT SECTION — VISUAL REFINEMENT
+   Scoped overrides only. Existing markup, copy and layout retained.
+   ========================================================= */
+
+.about {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 28%, rgba(255, 123, 0, 0.055), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(0, 234, 255, 0.045), transparent 34%),
+    var(--bg-section);
+}
+
+.about .row {
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 4rem);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.48));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 18px 48px rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.about .row:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 54px rgba(15, 23, 42, 0.12),
+    0 0 26px rgba(255, 123, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+.about .row::before {
+  opacity: 0.10;
+  filter: blur(16px);
+}
+
+.about .row::after {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.24), transparent 48%);
+}
+
+.about .image {
+  flex: 0 1 34rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about .image img {
+  max-width: 100%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+.about .image img:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow:
+    0 18px 38px rgba(15, 23, 42, 0.16),
+    0 0 20px rgba(255, 123, 0, 0.18);
+}
+
+.about .content {
+  flex: 1 1 58rem;
+  min-width: 0;
+}
+
+.about .content h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.about .content .tag {
+  line-height: 1.6;
+}
+
+.about .content p {
+  line-height: 1.75;
+}
+
+.about .hero-impact {
+  gap: 0.7rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.about .hero-impact span {
+  padding: 0.55rem 1.15rem;
+  background: rgba(255, 123, 0, 0.075);
+  border: 1px solid rgba(255, 123, 0, 0.22);
+  color: #8a3d08;
+  box-shadow: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.about .hero-impact span:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 190, 205, 0.10);
+  border-color: rgba(0, 190, 205, 0.32);
+}
+
+.about .box-container .box {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+body.dark .about {
+  background:
+    radial-gradient(ellipse at 12% 28%, rgba(255, 123, 0, 0.07), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(0, 234, 255, 0.07), transparent 34%),
+    var(--bg-section);
+}
+
+body.dark .about .row {
+  background: linear-gradient(125deg, rgba(18, 34, 56, 0.82), rgba(10, 22, 40, 0.72));
+  border-color: rgba(148, 210, 225, 0.14);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.dark .about .row:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 24px 58px rgba(0, 0, 0, 0.38),
+    0 0 26px rgba(0, 234, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.dark .about .image img {
+  border-color: rgba(103, 243, 255, 0.18);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+body.dark .about .image img:hover {
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(0, 234, 255, 0.20);
+}
+
+body.dark .about .hero-impact span {
+  background: rgba(0, 234, 255, 0.075);
+  border-color: rgba(0, 234, 255, 0.22);
+  color: #bffcff;
+  box-shadow: none;
+}
+
+body.dark .about .hero-impact span:hover {
+  background: rgba(0, 234, 255, 0.15);
+  border-color: rgba(0, 234, 255, 0.38);
+}
+
+body.dark .about .box-container .box {
+  background: rgba(5, 15, 30, 0.30);
+  border-color: rgba(148, 210, 225, 0.14);
+}
+
+@media (max-width: 768px) {
+  .about .row {
+    padding: 2rem;
+    gap: 2.5rem;
+  }
+
+  .about .image {
+    flex: 0 1 auto;
+  }
+
+  .about .content {
+    flex-basis: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .row,
+  .about .image img,
+  .about .hero-impact span {
+    transition: none;
+  }
+}
