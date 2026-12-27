@@ -5216,7 +5216,8 @@ body.dark .education .box .content h4::after {
 }
 
 .work .box {
-  height: 390px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   min-height: 0;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, .28);
@@ -5396,7 +5397,8 @@ body.dark .work .box::before {
   }
 
   .work .box {
-    height: 370px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .work .box .content {
@@ -5423,7 +5425,8 @@ body.dark .work .box::before {
   }
 
   .work .box {
-    height: 365px;
+    height: auto;
+    aspect-ratio: 16 / 9;
     border-radius: 15px;
   }
 
