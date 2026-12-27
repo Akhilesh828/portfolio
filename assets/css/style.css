@@ -6894,3 +6894,126 @@ body.dark .skills .tags span::after {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   CERTIFICATIONS — PREMIUM CREDENTIAL GLASS FINISH
+   Final layer: clearer card depth and restrained provider accents.
+   ========================================================= */
+.certification-section {
+  position: relative;
+}
+
+.certification-grid {
+  perspective: 1100px;
+  gap: 1.55rem;
+}
+
+.certification-grid li {
+  min-height: 8rem;
+  padding: 1.65rem 2rem;
+  border-radius: 16px;
+  border-top-color: rgba(255, 255, 255, .88);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 123, 0, .075), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, .91), rgba(245, 248, 252, .68));
+  box-shadow:
+    0 13px 30px rgba(15, 23, 42, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 -1px 0 rgba(148, 163, 184, .08);
+}
+
+.certification-grid li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, .85), rgba(34, 211, 238, .72));
+  opacity: .68;
+  pointer-events: none;
+}
+
+.certification-grid li:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 19px 38px rgba(15, 23, 42, .11),
+    0 0 22px rgba(34, 211, 238, .075),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.certification-provider-logo {
+  flex-basis: 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: .65rem;
+  border: 1px solid rgba(148, 163, 184, .12);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(239,245,250,.86));
+  box-shadow:
+    0 5px 13px rgba(15, 23, 42, .075),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.certification-grid li span:not(.certification-provider-logo) {
+  position: relative;
+  z-index: 1;
+  text-wrap: pretty;
+}
+
+body.dark .certification-grid li {
+  border-top-color: rgba(133, 220, 239, .20);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 234, 255, .105), transparent 36%),
+    radial-gradient(circle at 0% 100%, rgba(255, 123, 0, .055), transparent 38%),
+    linear-gradient(145deg, rgba(20, 39, 66, .94), rgba(7, 18, 38, .91));
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    inset 0 -1px 0 rgba(0, 234, 255, .045);
+}
+
+body.dark .certification-grid li::before {
+  background: linear-gradient(90deg, rgba(255, 123, 0, .75), rgba(53, 217, 236, .95));
+  opacity: .82;
+}
+
+body.dark .certification-grid li:hover {
+  border-color: rgba(53, 217, 236, .42);
+  border-left-color: #35d9ec;
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, .34),
+    0 0 24px rgba(0, 234, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+body.dark .certification-provider-logo {
+  border-color: rgba(255, 255, 255, .18);
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(220,235,243,.90));
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .28), inset 0 1px 0 #fff;
+}
+
+@media (max-width: 768px) {
+  .certification-grid {
+    gap: 1.15rem;
+  }
+
+  .certification-grid li {
+    min-height: 7.2rem;
+    padding: 1.45rem 1.55rem;
+  }
+
+  .certification-provider-logo {
+    flex-basis: 3.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-grid li:hover {
+    transform: none;
+  }
+}
