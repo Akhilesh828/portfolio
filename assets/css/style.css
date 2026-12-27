@@ -7164,3 +7164,163 @@ body.dark .certification-grid li:hover {
     0 0 28px rgba(0, 234, 255, .18),
     inset 0 1px 0 rgba(235, 255, 255, .20);
 }
+
+/* =========================================================
+   EDUCATION — LUXURY GLASS + SOFT NEUMORPHIC REFINEMENT
+   Preserve education content, imagery, timeline and layout.
+   ========================================================= */
+.education {
+  position: relative;
+  isolation: isolate;
+}
+
+.education .box-container .box,
+.education .box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-left: 3px solid rgba(249, 115, 22, .72);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(249, 115, 22, .11), transparent 46%),
+    radial-gradient(ellipse at 100% 100%, rgba(34, 211, 238, .09), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,.96), rgba(239,246,250,.82));
+  box-shadow:
+    0 16px 38px rgba(31, 41, 55, .10),
+    6px 6px 18px rgba(148, 163, 184, .10),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(148, 163, 184, .10);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.education .box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(249,115,22,.88), rgba(34,211,238,.78), transparent 88%);
+  opacity: .82;
+  pointer-events: none;
+}
+
+.education .box::after {
+  width: 58%;
+  opacity: .78;
+  background: linear-gradient(112deg, transparent 15%, rgba(255,255,255,.72) 48%, rgba(255,255,255,.12) 60%, transparent 82%);
+  filter: drop-shadow(0 0 8px rgba(255,255,255,.5));
+  pointer-events: none;
+}
+
+.education .box:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 180, 205, .42);
+  border-left-color: #f97316;
+  box-shadow:
+    0 22px 46px rgba(31, 41, 55, .14),
+    0 0 24px rgba(34, 211, 238, .12),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.education .box .content h3 {
+  color: #26364b;
+  letter-spacing: -.02em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.72);
+}
+
+.education .box .content p {
+  color: #536477;
+  line-height: 1.75;
+}
+
+.education .box .content h4 {
+  border: 1px solid rgba(249, 115, 22, .22);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,242,228,.78));
+  color: #9a5318;
+  box-shadow:
+    4px 4px 10px rgba(148,163,184,.12),
+    -3px -3px 9px rgba(255,255,255,.8),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.education .box .content h4::after {
+  box-shadow: 0 0 10px rgba(22, 163, 74, .12);
+}
+
+body.dark .education .box-container .box,
+body.dark .education .box {
+  border-color: rgba(112, 231, 246, .28);
+  border-left-color: rgba(53, 217, 236, .82);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 234, 255, .17), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(255, 123, 0, .12), transparent 44%),
+    linear-gradient(145deg, rgba(27, 50, 81, .97), rgba(9, 23, 47, .96));
+  box-shadow:
+    0 19px 44px rgba(0, 0, 0, .30),
+    0 0 18px rgba(0, 234, 255, .075),
+    inset 0 1px 0 rgba(225, 250, 255, .16),
+    inset 0 -1px 0 rgba(0, 234, 255, .07);
+}
+
+body.dark .education .box::before {
+  background: linear-gradient(90deg, rgba(255,123,0,.88), rgba(53,217,236,.98), transparent 90%);
+  filter: drop-shadow(0 0 6px rgba(53,217,236,.28));
+  opacity: 1;
+}
+
+body.dark .education .box::after {
+  background: linear-gradient(112deg, transparent 15%, rgba(184,246,255,.25) 48%, rgba(184,246,255,.06) 60%, transparent 82%);
+  filter: drop-shadow(0 0 8px rgba(0,234,255,.18));
+}
+
+body.dark .education .box:hover {
+  border-color: rgba(117, 241, 252, .55);
+  border-left-color: #35d9ec;
+  box-shadow:
+    0 23px 48px rgba(0, 0, 0, .36),
+    0 0 28px rgba(0, 234, 255, .17),
+    inset 0 1px 0 rgba(235, 255, 255, .20);
+}
+
+body.dark .education .box .content h3 {
+  color: #effbff;
+  text-shadow: 0 0 18px rgba(0, 234, 255, .08);
+}
+
+body.dark .education .box .content p {
+  color: #c0d3e2;
+}
+
+body.dark .education .box .content h4 {
+  border-color: rgba(255, 174, 104, .30);
+  background: linear-gradient(145deg, rgba(63, 67, 79, .88), rgba(29, 43, 63, .94));
+  color: #ffd4a8;
+  box-shadow:
+    4px 4px 12px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.13),
+    0 0 14px rgba(255,123,0,.06);
+}
+
+body.dark .education .box .content h4::after {
+  background: rgba(74, 222, 128, .18);
+  color: #a7f3c0;
+  box-shadow: 0 0 12px rgba(74,222,128,.13);
+}
+
+@media (max-width: 768px) {
+  .education .box-container .box,
+  .education .box {
+    border-radius: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education .box,
+  .education .box::after {
+    transition: none;
+  }
+}
