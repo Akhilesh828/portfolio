@@ -5473,3 +5473,163 @@ body.dark .work .box::before {
   }
 }
 
+
+
+/* =========================================================
+   PROFESSIONAL EXPERIENCE — VISUAL POLISH
+   ========================================================= */
+
+.experience .timeline {
+  gap: .8rem;
+}
+
+.experience .container {
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+}
+
+.experience .content {
+  overflow: hidden;
+  border: 1px solid rgba(249, 115, 22, .20);
+  border-left: 3px solid rgba(249, 115, 22, .82);
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, .34),
+      rgba(255, 255, 255, .10));
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, .09),
+    inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+.experience .content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, .85), rgba(34, 211, 238, .72));
+  opacity: .85;
+}
+
+.experience .content .tag {
+  margin-bottom: .8rem;
+}
+
+.experience .content .tag h2 {
+  display: inline-block;
+  font-size: clamp(1.65rem, 1.5vw, 1.9rem);
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+
+.experience .content .desc h3 {
+  font-size: clamp(1.45rem, 1.35vw, 1.7rem);
+  line-height: 1.45;
+  margin: .4rem 0 .9rem;
+}
+
+.experience .content .tech-stack {
+  display: inline-block;
+  padding: .55rem .9rem;
+  margin: .2rem 0 .8rem;
+  border: 1px solid rgba(34, 211, 238, .24);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, .08);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.experience .content .desc > p:not(.tech-stack) {
+  display: inline-block;
+  padding: .35rem .85rem;
+  margin: 0 0 1.2rem;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, .10);
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.experience .exp-content {
+  gap: .9rem;
+}
+
+.experience .exp-block {
+  position: relative;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(148, 163, 184, .18);
+  background: rgba(255, 255, 255, .20);
+  border-radius: 12px;
+}
+
+.experience .exp-block h4 {
+  margin: 0 0 .45rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.experience .exp-block p {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.65;
+}
+
+.experience .exp-block:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, .32);
+  background: linear-gradient(120deg,
+      rgba(249, 115, 22, .10),
+      rgba(34, 211, 238, .09));
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .08);
+}
+
+body.dark .experience .content {
+  border-color: rgba(34, 211, 238, .16);
+  border-left-color: rgba(34, 211, 238, .82);
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, .075),
+      rgba(255, 255, 255, .025));
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+body.dark .experience .content .tech-stack {
+  border-color: rgba(34, 211, 238, .22);
+  background: rgba(34, 211, 238, .09);
+}
+
+body.dark .experience .content .desc > p:not(.tech-stack) {
+  background: rgba(249, 115, 22, .12);
+}
+
+body.dark .experience .exp-block {
+  border-color: rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .035);
+}
+
+@media (max-width: 600px) {
+  .experience .container {
+    padding-top: .8rem;
+    padding-bottom: .8rem;
+  }
+
+  .experience .content {
+    padding: 1.6rem;
+  }
+
+  .experience .content .tech-stack {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience .content,
+  .experience .exp-block {
+    transition: none;
+  }
+  .experience .content:hover,
+  .experience .exp-block:hover {
+    transform: none;
+  }
+}
