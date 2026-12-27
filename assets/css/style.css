@@ -7061,3 +7061,106 @@ body:not(.dark) .certification-grid li::before {
   opacity: .95;
   height: 3px;
 }
+
+/* =========================================================
+   FINAL LIGHTING PASS — TECH STACK + CERTIFICATIONS
+   Brighter glass reflections in both themes; no content/layout changes.
+   ========================================================= */
+
+/* Tech Stack: make each small technology chip read as illuminated glass. */
+.skills .tags span {
+  border-color: rgba(217, 119, 6, .34);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.99), rgba(255,239,220,.82));
+  box-shadow:
+    0 5px 13px rgba(148, 163, 184, .16),
+    0 0 12px rgba(249, 115, 22, .075),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(217, 119, 6, .08);
+}
+
+.skills .tags span::after {
+  background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,.72) 47%, rgba(255,255,255,.22) 58%, transparent 78%);
+}
+
+.skills .stack-card {
+  box-shadow:
+    0 17px 40px rgba(31, 41, 55, .11),
+    0 0 18px rgba(0, 180, 210, .055),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(148, 163, 184, .10);
+}
+
+body.dark .skills .stack-card {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 234, 255, .16), transparent 54%),
+    radial-gradient(ellipse at 100% 100%, rgba(255, 123, 0, .105), transparent 48%),
+    linear-gradient(145deg, rgba(25, 47, 78, .96), rgba(10, 24, 49, .94));
+  border-color: rgba(112, 231, 246, .30);
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, .30),
+    0 0 20px rgba(0, 234, 255, .075),
+    inset 0 1px 0 rgba(220, 250, 255, .17),
+    inset 0 -1px 0 rgba(0, 234, 255, .07);
+}
+
+body.dark .skills .stack-card::after {
+  background:
+    radial-gradient(circle at 94% 8%, rgba(0, 234, 255, .17), transparent 25%),
+    radial-gradient(circle at 5% 100%, rgba(255, 123, 0, .09), transparent 32%),
+    linear-gradient(118deg, rgba(255,255,255,.11), transparent 42%, transparent 78%, rgba(0,234,255,.055));
+}
+
+body.dark .skills .tags span {
+  border-color: rgba(91, 224, 241, .34);
+  background:
+    linear-gradient(145deg, rgba(39, 77, 105, .96), rgba(16, 43, 68, .94));
+  color: #e0faff;
+  box-shadow:
+    0 5px 14px rgba(0,0,0,.22),
+    0 0 13px rgba(0,234,255,.085),
+    inset 0 1px 0 rgba(225,250,255,.16),
+    inset 0 -1px 0 rgba(0,234,255,.08);
+}
+
+body.dark .skills .tags span::after {
+  background: linear-gradient(110deg, transparent 18%, rgba(185,250,255,.28) 47%, rgba(185,250,255,.08) 58%, transparent 78%);
+}
+
+body.dark .skills .tags span:hover {
+  border-color: rgba(117, 241, 252, .66);
+  background: linear-gradient(145deg, rgba(48, 101, 125, .98), rgba(17, 55, 77, .97));
+  color: #ffffff;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.24),
+    0 0 22px rgba(0,234,255,.18),
+    inset 0 1px 0 rgba(235,255,255,.20);
+}
+
+/* Certification cards: retain the approved daylight treatment and brighten night only. */
+body.dark .certification-grid li {
+  border-color: rgba(112, 231, 246, .30);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 234, 255, .16), transparent 38%),
+    radial-gradient(circle at 0% 100%, rgba(255, 123, 0, .095), transparent 40%),
+    linear-gradient(145deg, rgba(27, 49, 80, .97), rgba(10, 24, 48, .95));
+  box-shadow:
+    0 17px 38px rgba(0, 0, 0, .28),
+    0 0 17px rgba(0, 234, 255, .07),
+    inset 0 1px 0 rgba(225, 250, 255, .16),
+    inset 0 -1px 0 rgba(0, 234, 255, .07);
+}
+
+body.dark .certification-grid li::before {
+  opacity: 1;
+  height: 3px;
+  filter: drop-shadow(0 0 5px rgba(53, 217, 236, .30));
+}
+
+body.dark .certification-grid li:hover {
+  border-color: rgba(117, 241, 252, .58);
+  box-shadow:
+    0 21px 44px rgba(0, 0, 0, .34),
+    0 0 28px rgba(0, 234, 255, .18),
+    inset 0 1px 0 rgba(235, 255, 255, .20);
+}
