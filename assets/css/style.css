@@ -6814,3 +6814,83 @@ body.dark .skills .tags span:hover {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   TECH STACK — DETAIL LAYER
+   A second, restrained pass: card identity, depth and focus.
+   ========================================================= */
+.skills .stack-card {
+  --stack-accent: #f97316;
+  border-top-color: rgba(249, 115, 22, .42);
+}
+
+.skills .stack-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, transparent 2%, var(--stack-accent), rgba(0, 190, 220, .62), transparent 98%);
+  filter: none;
+  opacity: .72;
+  pointer-events: none;
+}
+
+.skills .stack-card::after {
+  background:
+    radial-gradient(circle at 94% 8%, rgba(0, 190, 220, .075), transparent 23%),
+    linear-gradient(118deg, rgba(255,255,255,.38), transparent 38%, transparent 76%, rgba(0,190,220,.035));
+}
+
+.skills .stack-card h3 {
+  padding-right: 1rem;
+  text-wrap: balance;
+}
+
+.skills .tags span {
+  position: relative;
+  overflow: hidden;
+}
+
+.skills .tags span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.34) 48%, transparent 70%);
+  transform: translateX(-125%);
+  transition: transform .45s ease;
+  pointer-events: none;
+}
+
+.skills .tags span:hover::after {
+  transform: translateX(125%);
+}
+
+.skills .stack-card:focus-within {
+  outline: 2px solid rgba(0, 170, 195, .48);
+  outline-offset: 3px;
+}
+
+body.dark .skills .stack-card {
+  --stack-accent: #35d9ec;
+  border-top-color: rgba(53, 217, 236, .48);
+}
+
+body.dark .skills .stack-card::after {
+  background:
+    radial-gradient(circle at 94% 8%, rgba(0, 234, 255, .10), transparent 24%),
+    radial-gradient(circle at 5% 100%, rgba(255, 123, 0, .055), transparent 30%),
+    linear-gradient(118deg, rgba(255,255,255,.065), transparent 42%, transparent 78%, rgba(0,234,255,.025));
+}
+
+body.dark .skills .tags span::after {
+  background: linear-gradient(110deg, transparent 25%, rgba(155,245,255,.12) 48%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills .tags span::after {
+    transition: none;
+  }
+}
