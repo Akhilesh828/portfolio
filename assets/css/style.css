@@ -6114,3 +6114,153 @@ body.dark #menu:hover {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   FUTURISTIC VISUAL SYSTEM — STEP 3: HERO
+   A restrained glass identity panel; portrait and typed-role
+   behavior remain intact.
+   ========================================================= */
+
+.home {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home::before {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 24%, rgba(255, 123, 0, .075), transparent 34%),
+    radial-gradient(ellipse at 88% 68%, rgba(0, 234, 255, .085), transparent 36%);
+}
+
+.home .content {
+  position: relative;
+  max-width: 66rem;
+  padding: clamp(2.8rem, 4vw, 4.8rem);
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: var(--fx-radius-panel);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .34));
+  box-shadow:
+    0 22px 55px rgba(30, 41, 59, .085),
+    inset 0 1px 0 rgba(255, 255, 255, .82);
+  backdrop-filter: blur(var(--fx-glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--fx-glass-blur)) saturate(145%);
+}
+
+.home .content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3.2rem;
+  width: 7.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fx-accent-orange), var(--fx-accent-cyan));
+  box-shadow: var(--fx-glow-cyan);
+}
+
+.home .content h2 {
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+
+.home .content h2 span {
+  text-shadow: 0 8px 24px rgba(255, 123, 0, .12);
+}
+
+.home .content p .typing-text {
+  color: var(--fx-accent-cyan);
+  text-shadow: 0 0 18px rgba(0, 190, 220, .16);
+}
+
+.home .image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home .image img {
+  filter: drop-shadow(0 20px 30px rgba(15, 23, 42, .12));
+}
+
+body.dark .home::before {
+  background:
+    radial-gradient(ellipse at 12% 24%, rgba(255, 123, 0, .11), transparent 36%),
+    radial-gradient(ellipse at 88% 68%, rgba(0, 234, 255, .12), transparent 38%);
+}
+
+body.dark .home .content {
+  border-color: rgba(133, 220, 239, .22);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 234, 255, .10), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(255, 123, 0, .075), transparent 46%),
+    linear-gradient(135deg, rgba(17, 31, 57, .78), rgba(5, 13, 31, .68));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, .34),
+    0 0 28px rgba(0, 234, 255, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+body.dark .home .content h2 span {
+  text-shadow: 0 0 22px rgba(255, 123, 0, .20);
+}
+
+body.dark .home .content p .typing-text {
+  color: #73f2ff;
+  text-shadow: 0 0 20px rgba(0, 234, 255, .28);
+}
+
+body.dark .home .image img {
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .34));
+}
+
+@media (max-width: 992px) {
+  .home {
+    gap: 3rem;
+  }
+
+  .home .content {
+    max-width: 100%;
+    padding: 3rem;
+  }
+
+  .home .image {
+    justify-content: center;
+  }
+
+  .home .image img {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .home .content {
+    padding: 2.4rem 2rem;
+    border-radius: 18px;
+  }
+
+  .home .content::before {
+    left: 2rem;
+  }
+
+  .home .content h2 {
+    font-size: clamp(3.1rem, 9vw, 4.1rem);
+  }
+
+  .home .content p {
+    font-size: clamp(1.8rem, 5.2vw, 2.2rem);
+  }
+
+  .home .image img {
+    width: min(78%, 30rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .content,
+  .home .image img {
+    transition: none;
+  }
+}
