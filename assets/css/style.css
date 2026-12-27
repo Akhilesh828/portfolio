@@ -7488,3 +7488,43 @@ body.dark .education .box .content h3::before {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   SMALL ACCENT CORRECTIONS — EDUCATION + CERTIFICATIONS
+   ========================================================= */
+
+/* Education: remove the decorative circular marker beside degree titles. */
+.education .box .content h3::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Certification cards: orange in daylight, aqua in night mode. */
+body:not(.dark) .certification-grid li {
+  border-left: 3px solid rgba(249, 115, 22, .82);
+  border-left-color: #f97316;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+body:not(.dark) .certification-grid li:hover {
+  border-left-color: #f97316;
+  border-color: rgba(249, 115, 22, .48);
+  box-shadow:
+    0 9px 22px rgba(249, 115, 22, .10),
+    0 0 18px rgba(249, 115, 22, .08),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+body.dark .certification-grid li {
+  border-left: 3px solid rgba(53, 217, 236, .88);
+}
+
+body.dark .certification-grid li:hover {
+  border-left-color: #35d9ec;
+  border-color: rgba(53, 217, 236, .52);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, .30),
+    0 0 22px rgba(0, 234, 255, .14),
+    inset 0 1px 0 rgba(235,255,255,.18);
+}
