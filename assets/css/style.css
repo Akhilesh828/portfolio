@@ -6264,3 +6264,98 @@ body.dark .home .image img {
     transition: none;
   }
 }
+
+
+/* HERO REVISION — keep the original open layout; glass accents belong
+   on the social controls, not behind the introduction text. */
+.home {
+  isolation: auto;
+  overflow: visible;
+}
+
+.home .content {
+  max-width: none;
+  padding: var(--hero-padding-top) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.home .content::before {
+  content: none;
+}
+
+.home .image {
+  display: block;
+}
+
+.home .image img {
+  filter: none;
+}
+
+body.dark .home .image img {
+  filter: none;
+}
+
+/* Frosted-glass social buttons — About Me CTA remains untouched. */
+.social-icons a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, .055)),
+    var(--social-bg);
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .30);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+.social-icons a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.20), transparent 55%);
+  opacity: .75;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.social-icons a:hover {
+  border-color: rgba(0, 234, 255, .58);
+  box-shadow:
+    0 12px 26px rgba(0, 180, 220, .20),
+    0 0 18px rgba(0, 234, 255, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+body.dark .social-icons a {
+  border-color: rgba(133, 220, 239, .30);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025)),
+    rgba(8, 18, 39, .76);
+  box-shadow:
+    0 9px 24px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 12px rgba(0, 234, 255, .045);
+}
+
+body.dark .social-icons a:hover {
+  border-color: rgba(0, 234, 255, .72);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .34),
+    0 0 22px rgba(0, 234, 255, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icons a {
+    transition: none;
+  }
+}
