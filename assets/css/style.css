@@ -4988,3 +4988,90 @@ body.dark .certification-provider-logo {
   }
 }
 
+/* =========================================================
+   CERTIFICATIONS — AMBIENT DECORATIVE FINISH
+   CSS-only; preserves content, cards and grid structure.
+   ========================================================= */
+.certification-section {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(249, 115, 22, 0.075), transparent 34%),
+    radial-gradient(ellipse at 92% 78%, rgba(34, 211, 238, 0.085), transparent 36%),
+    var(--bg-section);
+}
+
+.certification-section .heading {
+  position: relative;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.certification-section .heading::after {
+  content: "";
+  display: block;
+  width: 4.2rem;
+  height: 3px;
+  margin: .85rem auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f97316, #22c1c3);
+  opacity: .8;
+}
+
+.certification-grid li {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.certification-grid li::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -65%;
+  left: -45%;
+  width: 38%;
+  height: 230%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  opacity: 0;
+  transition: left .55s ease, opacity .3s ease;
+  pointer-events: none;
+}
+
+.certification-grid li:hover::after {
+  left: 115%;
+  opacity: 1;
+}
+
+.certification-grid li:hover .certification-provider-logo {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.certification-provider-logo {
+  position: relative;
+  z-index: 1;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body.dark .certification-section {
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(249, 115, 22, 0.075), transparent 34%),
+    radial-gradient(ellipse at 92% 78%, rgba(34, 211, 238, 0.09), transparent 36%),
+    var(--bg-section);
+}
+
+body.dark .certification-grid li::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-grid li,
+  .certification-grid li::after,
+  .certification-provider-logo {
+    transition: none !important;
+  }
+  .certification-grid li:hover {
+    transform: none;
+  }
+}
+
