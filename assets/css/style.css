@@ -967,7 +967,9 @@ html {
 
 html,
 body {
-  overflow-x: hidden;
+  /* clip horizontal overflow without creating a scroll container that
+     interferes with sticky elements such as the desktop About portrait. */
+  overflow-x: clip;
 }
 
 /* BODY */
