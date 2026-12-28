@@ -14,24 +14,12 @@
     "side": "left",
     "points": [
       {
-        "title": "🚀 Oracle-to-Snowflake Migration (HLDS)",
-        "desc": "Migrated 500+ Oracle tables and 100+ views into Snowflake using AWS DMS, Amazon S3, and Snowflake COPY INTO workflows."
+        "title": "Oracle-to-Snowflake Migration",
+        "desc": "Migrated 500+ Oracle tables and 100+ views to Snowflake using AWS DMS, Amazon S3, and COPY INTO workflows."
       },
       {
-        "title": "📊 Data Validation & Reconciliation",
-        "desc": "Performed cross-platform data validation and reconciliation, including Redshift Spectrum-based checks, to verify migrated datasets."
-      },
-      {
-        "title": "🌐 Complex Data Handling",
-        "desc": "Resolved multilingual encoding, delimiter, and special-character issues across enterprise healthcare datasets."
-      },
-      {
-        "title": "⚡ Snowflake Ingestion Optimization",
-        "desc": "Worked on Snowflake file formats, loading strategies, warehouse configurations, and query-performance improvements."
-      },
-      {
-        "title": "🔄 Semi-Structured Data Processing",
-        "desc": "Worked with JSON data ingestion and Snowflake semi-structured data capabilities, including VARIANT and Snowpipe-based ingestion patterns."
+        "title": "Data Validation & Ingestion",
+        "desc": "Performed cross-platform reconciliation and resolved complex file-format and encoding issues while working with JSON, VARIANT, and Snowflake ingestion patterns."
       }
     ]
   },
@@ -52,28 +40,12 @@
     "side": "right",
     "points": [
       {
-        "title": "🏥 Health & Wellness Platform Modernization",
-        "desc": "Contributed to healthcare data-platform modernization using Snowflake Medallion patterns, Azure Data Factory, ADLS Gen2, Event Grid, Snowpipe, Streams, Tasks, and SQL-based transformations."
+        "title": "Healthcare Platform Modernization",
+        "desc": "Contributed to Snowflake Medallion-based data workflows using Azure Data Factory, ADLS Gen2, Event Grid, Snowpipe, Streams, Tasks, and SQL transformations."
       },
       {
-        "title": "🎯 DART Platform Migration",
-        "desc": "Worked in the context of the Bullseye-to-DART platform migration, reviewing platform dependencies, data workflows, and related validation activities."
-      },
-      {
-        "title": "🛒 Stratum Retail Analytics",
-        "desc": "Worked within the Stratum ecosystem and developed understanding of Snowflake transaction fact models, dimensional modelling, SCD Type 2 dimensions, and clustering concepts for high-volume retail analytics."
-      },
-      {
-        "title": "🔄 Data Processing & Validation",
-        "desc": "Worked with incremental and batch-processing patterns, SQL transformations, data-quality checks, reconciliation, and controlled reprocessing across enterprise data workflows."
-      },
-      {
-        "title": "🛠️ Production Support & Reliability",
-        "desc": "Supported production data workflows through issue investigation, SQL analysis, pipeline-status checks, data validation, reruns, and operational troubleshooting."
-      },
-      {
-        "title": "📘 Documentation & Knowledge Sharing",
-        "desc": "Maintained technical and operational notes to understand end-to-end data flows, platform dependencies, processing patterns, and recovery procedures."
+        "title": "Retail & Campaign Data Engineering",
+        "desc": "Worked across platform migration and retail analytics workflows, applying SQL transformations, incremental processing, data validation, SCD Type 2 concepts, and production troubleshooting."
       }
     ]
   }
