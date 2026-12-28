@@ -7878,19 +7878,32 @@ body:not(.dark) .home .image img:hover {
 /* Dark-mode portrait hover remains exactly as before. */
 
 
-/* HERO PORTRAIT — ADDITIVE GRADIENT RING ON DAY-MODE HOVER */
+/* HERO PORTRAIT — TRUE CIRCULAR RING GEOMETRY */
 body:not(.dark) .home .image .profile-circle {
   position: relative;
-  display: inline-block;
+  display: block;
+  width: var(--hero-img-width);
+  aspect-ratio: 1 / 1;
+  margin-left: var(--hero-img-offset);
+  border-radius: 50%;
   isolation: isolate;
+}
+
+body:not(.dark) .home .image .profile-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin-left: 0;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 body:not(.dark) .home .image .profile-circle::after {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -4px;
   border-radius: 50%;
-  padding: 3px;
+  padding: 2px;
   background: linear-gradient(125deg,
     #ff8a24 0%,
     #ffad62 36%,
@@ -7909,6 +7922,20 @@ body:not(.dark) .home .image .profile-circle::after {
 body:not(.dark) .home .image .profile-circle:hover::after {
   opacity: 1;
   transform: scale(1);
+}
+
+@media (max-width: 768px) {
+  body:not(.dark) .home .image .profile-circle {
+    width: var(--hero-img-md);
+    margin: var(--space-md) auto;
+  }
+}
+
+@media (max-width: 450px) {
+  body:not(.dark) .home .image .profile-circle {
+    width: var(--hero-img-sm);
+    margin: var(--hero-img-negative-offset) auto 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
