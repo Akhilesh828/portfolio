@@ -8006,16 +8006,17 @@ body:not(.dark) .home .image img:hover {
   }
 }
 
-/* ABOUT — KEEP THE PORTRAIT IN VIEW WHILE DESKTOP CONTENT SCROLLS
-   The row remains the sticky boundary; mobile/tablet behaviour is unchanged. */
+/* ABOUT — KEEP THE PORTRAIT VERTICALLY STEADY WHILE DESKTOP CONTENT SCROLLS
+   The portrait stays near the viewport centre and is bounded by the About row. */
 @media (min-width: 993px) {
   .about .row {
-    overflow: clip;
+    overflow: visible;
   }
 
   .about .image {
     position: sticky;
-    top: 10rem;
+    top: max(1.5rem, calc(50vh - 190px));
     align-self: flex-start;
+    height: fit-content;
   }
 }
