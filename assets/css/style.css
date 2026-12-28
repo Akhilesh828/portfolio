@@ -7528,3 +7528,80 @@ body.dark .certification-grid li:hover {
     0 0 22px rgba(0, 234, 255, .14),
     inset 0 1px 0 rgba(235,255,255,.18);
 }
+
+
+/* =========================================================
+   PROJECT CARDS — MOBILE TAP-TO-REVEAL
+   Keep project artwork clean until the visitor taps a card.
+   ========================================================= */
+@media (max-width: 680px) {
+  .work .box .content,
+  .work .box:hover .content,
+  .work .box:not(.active) .content {
+    inset: 0;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    padding: 1.55rem;
+    gap: .7rem;
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 8, 18, .78) 0%,
+      rgba(3, 8, 18, .88) 35%,
+      rgba(3, 8, 18, .97) 100%
+    );
+    transition: transform .35s ease, opacity .3s ease;
+  }
+
+  .work .box.active .content,
+  .work .box.active:hover .content {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 8, 18, .82) 0%,
+      rgba(3, 8, 18, .91) 32%,
+      rgba(3, 8, 18, .985) 100%
+    );
+  }
+
+  .work .box:not(.active) .content h3,
+  .work .box:not(.active) .content .highlights,
+  .work .box:not(.active) .content .tech,
+  .work .box:not(.active) .content .view-btn {
+    visibility: hidden;
+  }
+
+  .work .box.active .content h3,
+  .work .box.active .content .highlights,
+  .work .box.active .content .tech,
+  .work .box.active .content .view-btn {
+    visibility: visible;
+  }
+
+  .work .box .content h3 {
+    font-size: 1.65rem;
+  }
+
+  .work .box .highlights li {
+    color: rgba(255,255,255,.97);
+    text-shadow: 0 1px 7px rgba(0,0,0,.65);
+  }
+
+  .work .box .tech span {
+    background: rgba(10, 22, 40, .88);
+    border-color: rgba(255,255,255,.30);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work .box .content {
+    transition: none;
+  }
+}
