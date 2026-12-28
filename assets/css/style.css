@@ -7853,18 +7853,26 @@ body.dark .home .content::after {
   display: none !important;
 }
 
-
-/* HERO PORTRAIT — DAY MODE ORANGE-TO-AQUA HOVER */
-body:not(.dark) .home .image img:hover {
-  background: linear-gradient(135deg,
-    #ff7b00 0%,
-    #ff9a45 42%,
-    #42d9dc 72%,
-    #00cfe8 100%);
-  box-shadow:
-    0 24px 44px rgba(255, 123, 0, .28),
-    0 28px 52px rgba(0, 207, 232, .24),
-    0 0 28px rgba(0, 207, 232, .16);
+/* HERO PORTRAIT — REFINED PROFESSIONAL DAY-MODE HOVER */
+body:not(.dark) .home .image img {
+  transition:
+    transform .38s cubic-bezier(.2,.7,.2,1),
+    box-shadow .38s ease,
+    background .38s ease;
 }
 
-/* Keep the existing white portrait hover treatment in dark mode. */
+body:not(.dark) .home .image img:hover {
+  background: linear-gradient(135deg,
+    #ff8a24 0%,
+    #ffad62 38%,
+    #83e4e3 72%,
+    #39cbd7 100%);
+  box-shadow:
+    0 18px 38px rgba(255, 132, 35, .20),
+    0 20px 42px rgba(0, 190, 205, .17),
+    0 0 0 1px rgba(255,255,255,.72),
+    0 0 0 5px rgba(255,255,255,.30);
+  transform: translateY(-3px) scale(1.012);
+}
+
+/* Dark-mode portrait hover remains exactly as before. */
