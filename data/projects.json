@@ -67,7 +67,9 @@
     ],
     "cardPoints": [
       "Migrated 500+ Oracle tables and 100+ views into Snowflake.",
-      "Built AWS DMS and S3 ingestion workflows with COPY INTO; performed data reconciliation."
+      "Built AWS DMS and S3 ingestion workflows with COPY INTO; performed data reconciliation.",
+      "Resolved multilingual encoding, delimiter and special-character issues.",
+      "Validated migrated datasets across platforms, including Redshift Spectrum checks."
     ]
   },
   {
@@ -145,8 +147,10 @@
       "SCD Type 2"
     ],
     "cardPoints": [
-      "Modernized multi-source healthcare pipelines with Azure Data Factory and ADLS Gen2.",
-      "Implemented Snowflake Bronze-to-Silver processing using Snowpipe, Streams, Tasks and SCD Type 2."
+      "Integrated pharmacy, clinical and care-management data from multiple healthcare sources.",
+      "Used Azure Data Factory and ADLS Gen2 with Event Grid and Snowpipe auto-ingest.",
+      "Implemented Snowflake Bronze-to-Silver processing with Streams, Tasks and stored procedures.",
+      "Applied SCD Type 2 historization and supported downstream Gold data models."
     ]
   },
   {
@@ -209,7 +213,9 @@
     ],
     "cardPoints": [
       "Supported the Bullseye-to-DART platform transition and workflow analysis.",
-      "Reviewed source-to-target dependencies and assisted data validation across retail workflows."
+      "Reviewed source-to-target dependencies across retail data workflows.",
+      "Built understanding of platform processing touchpoints and migration requirements.",
+      "Assisted investigation and validation activities during the ongoing transition."
     ]
   },
   {
@@ -285,7 +291,9 @@
     ],
     "cardPoints": [
       "Worked with large-scale retail transaction models, including an 80B+ row fact table.",
-      "Explored SCD Type 2 dimensions and Snowflake clustering for query performance."
+      "Reviewed dimensional models, surrogate keys and SCD Type 2 history.",
+      "Explored Snowflake clustering on fiscal week and modality attributes.",
+      "Reviewed micro-partition pruning for high-volume analytical queries."
     ]
   }
 ]
