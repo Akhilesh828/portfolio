@@ -735,8 +735,10 @@ fetch("./data/skills.json")
             <div class="tag"><h2>${exp.company || ""}</h2></div>
             <div class="desc">
               <h3>${exp.role || ""}</h3>
-              <p class="tech-stack">${tech.join(" • ")}</p>
-              <p>${exp.duration || ""}</p>
+              <div class="tech-stack" aria-label="Technologies used">
+                ${tech.map(item => `<span class="experience-tech">${item}</span>`).join("")}
+              </div>
+              <p class="experience-duration"><i class="far fa-calendar-alt" aria-hidden="true"></i> <span>${exp.duration || ""}</span></p>
               <div class="exp-content">
                 ${points.map(point => `
                   <div class="exp-block">
