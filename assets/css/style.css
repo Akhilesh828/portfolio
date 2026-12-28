@@ -8178,3 +8178,46 @@ body:not(.dark) .home .image img:hover {
     height: fit-content;
   }
 }
+
+
+/* NAVBAR TRANSPARENCY — final override
+   Let the page show through gently while keeping navigation readable. */
+header {
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, .70),
+    rgba(255, 255, 255, .52)
+  ) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+
+header.scrolled {
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, .74),
+    rgba(255, 255, 255, .58)
+  ) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+}
+
+body.dark header {
+  background: linear-gradient(
+    110deg,
+    rgba(8, 17, 38, .78),
+    rgba(13, 27, 51, .62)
+  ) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+
+body.dark header.scrolled {
+  background: linear-gradient(
+    110deg,
+    rgba(7, 16, 35, .82),
+    rgba(7, 16, 35, .68)
+  ) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+}
