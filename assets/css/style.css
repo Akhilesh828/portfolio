@@ -7605,3 +7605,36 @@ body.dark .certification-grid li:hover {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   PROJECT OVERLAY — HIGH-CONTRAST NEAR-BLACK BACKGROUND
+   Prioritize legibility over showing the image beneath text.
+   ========================================================= */
+.work .box .content,
+.work .box:hover .content {
+  background: #030405 !important;
+  color: #fff;
+}
+
+.work .box .content h3,
+.work .box .content p,
+.work .box .content .highlights li {
+  color: #fff;
+  text-shadow: none;
+}
+
+.work .box .content .tech span {
+  background: #111820;
+  border-color: rgba(255,255,255,.24);
+  color: #f8fafc;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 680px) {
+  .work .box.active .content,
+  .work .box.active:hover .content {
+    background: #030405 !important;
+  }
+}
