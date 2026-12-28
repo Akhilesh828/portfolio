@@ -7825,3 +7825,149 @@ body.dark .experience .content .desc>p.experience-duration{border-color:rgba(0,2
 body.dark .experience .exp-block::before{background:linear-gradient(to bottom,rgba(255,155,69,.9),rgba(0,234,255,.85));opacity:.82}
 @media(max-width:768px){.experience .timeline::after{left:14px;transform:none}.experience .container::after{left:0!important;right:auto!important;top:18px;width:28px;height:28px}.experience .container{padding-left:4.6rem}.experience .left::before,.experience .right::before{left:2.9rem;right:auto;border:9px solid transparent;border-right-color:rgba(249,115,22,.65);border-left-color:transparent}body.dark .experience .left::before,body.dark .experience .right::before{border-right-color:rgba(0,234,255,.68);border-left-color:transparent}.experience .content .tech-stack{gap:.45rem}}
 @media(prefers-reduced-motion:reduce){.experience .container::after,.experience .experience-tech{transition:none}}
+
+
+/* =========================================================
+   EXPERIENCE TIMELINE — GLASS PIPELINE CONCEPT
+   Cylindrical center rail, metallic rims and card couplings.
+   ========================================================= */
+.experience .timeline::after {
+  width: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg,
+      rgba(5, 28, 43, .34) 0%,
+      rgba(255,255,255,.92) 13%,
+      rgba(119,145,158,.48) 24%,
+      rgba(255,255,255,.82) 39%,
+      rgba(28,79,98,.28) 57%,
+      rgba(255,255,255,.76) 76%,
+      rgba(7,34,50,.42) 100%),
+    linear-gradient(180deg,
+      rgba(249,115,22,.95) 0%,
+      rgba(255,177,93,.78) 42%,
+      rgba(0,190,220,.78) 100%);
+  background-blend-mode: screen, normal;
+  border-left: 1px solid rgba(255,255,255,.75);
+  border-right: 1px solid rgba(63,112,130,.48);
+  box-shadow:
+    0 0 0 3px rgba(148,163,184,.10),
+    0 0 12px rgba(249,115,22,.22),
+    0 0 22px rgba(0,190,220,.18),
+    inset 2px 0 3px rgba(255,255,255,.78),
+    inset -3px 0 5px rgba(4,34,52,.32);
+  z-index: 0;
+}
+
+.experience .container {
+  z-index: 1;
+}
+
+.experience .left::before,
+.experience .right::before {
+  top: 27px;
+  width: 48px;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.92), rgba(132,157,169,.35) 48%, rgba(255,255,255,.68)),
+    linear-gradient(90deg, rgba(249,115,22,.78), rgba(0,190,220,.72));
+  box-shadow:
+    0 0 0 1px rgba(117,148,162,.20),
+    0 0 9px rgba(0,190,220,.16),
+    inset 0 1px 1px rgba(255,255,255,.9);
+  z-index: 2;
+}
+
+.experience .left::before {
+  right: -25px;
+}
+.experience .right::before {
+  left: -25px;
+}
+
+.experience .container::after {
+  z-index: 3;
+  border-width: 3px;
+  background: linear-gradient(145deg, #ffffff, #e5f3f6);
+  box-shadow:
+    0 0 0 4px rgba(148,163,184,.14),
+    0 0 0 6px rgba(255,255,255,.62),
+    0 0 18px rgba(0,190,220,.28),
+    inset 0 1px 3px rgba(255,255,255,.95);
+}
+
+body.dark .experience .timeline::after {
+  background:
+    linear-gradient(90deg,
+      rgba(1,10,22,.82) 0%,
+      rgba(123,157,174,.72) 14%,
+      rgba(13,43,66,.96) 28%,
+      rgba(157,220,228,.74) 43%,
+      rgba(8,31,52,.98) 60%,
+      rgba(110,154,174,.70) 82%,
+      rgba(1,10,22,.88) 100%),
+    linear-gradient(180deg, #ff963e 0%, #35d9ec 100%);
+  border-left-color: rgba(173,242,249,.78);
+  border-right-color: rgba(0,234,255,.48);
+  box-shadow:
+    0 0 0 3px rgba(0,234,255,.09),
+    0 0 15px rgba(0,234,255,.34),
+    0 0 25px rgba(255,123,0,.15),
+    inset 2px 0 4px rgba(255,255,255,.62),
+    inset -3px 0 5px rgba(0,0,0,.55);
+}
+
+body.dark .experience .left::before,
+body.dark .experience .right::before {
+  background:
+    linear-gradient(180deg, rgba(224,252,255,.42), rgba(20,62,82,.70) 50%, rgba(150,225,235,.32)),
+    linear-gradient(90deg, rgba(0,234,255,.88), rgba(255,123,0,.52));
+  box-shadow:
+    0 0 0 1px rgba(0,234,255,.20),
+    0 0 12px rgba(0,234,255,.30),
+    inset 0 1px 1px rgba(255,255,255,.42);
+}
+
+body.dark .experience .container::after {
+  background: linear-gradient(145deg, #1a5268, #071c32);
+  border-color: #8bf2fb;
+  box-shadow:
+    0 0 0 4px rgba(0,234,255,.12),
+    0 0 0 6px rgba(7,24,43,.72),
+    0 0 22px rgba(0,234,255,.42),
+    inset 0 1px 3px rgba(255,255,255,.22);
+}
+
+@media (max-width: 768px) {
+  .experience .timeline::after {
+    width: 15px;
+    left: 14px;
+    transform: none;
+  }
+
+  .experience .left::before,
+  .experience .right::before {
+    left: 1.45rem;
+    right: auto;
+    top: 29px;
+    width: 2.1rem;
+    height: 6px;
+  }
+
+  .experience .container::after {
+    left: 0 !important;
+    right: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience .timeline::after,
+  .experience .left::before,
+  .experience .right::before {
+    scroll-behavior: auto;
+  }
+}
