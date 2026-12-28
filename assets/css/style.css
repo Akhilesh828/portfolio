@@ -7998,3 +7998,10 @@ body:not(.dark) .home .image img:hover {
   .work .box .project-card-points { gap: .4rem; }
   .work .box .project-card-points li { font-size: 1.02rem; line-height: 1.32; }
 }
+
+/* Desktop shows four project highlights; mobile stays compact at two. */
+@media (max-width: 680px) {
+  .work .box .project-card-points li:nth-child(n + 3) {
+    display: none;
+  }
+}
