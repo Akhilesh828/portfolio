@@ -7974,3 +7974,27 @@ body:not(.dark) .home .image img:hover {
     align-self: flex-start;
   }
 }
+
+
+/* PROJECT CARD — TWO VISIBLE HIGHLIGHTS UNDER EACH TITLE */
+.work .box .project-card-points {
+  width: 100%;
+  margin: 0;
+  padding-left: 1.7rem;
+  display: grid;
+  gap: .55rem;
+  list-style: disc;
+}
+
+.work .box .project-card-points li {
+  color: rgba(255,255,255,.96);
+  font-size: 1.12rem;
+  line-height: 1.38;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+@media (max-width: 680px) {
+  .work .box .project-card-points { gap: .4rem; }
+  .work .box .project-card-points li { font-size: 1.02rem; line-height: 1.32; }
+}
