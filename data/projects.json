@@ -64,6 +64,10 @@
       "Snowflake",
       "COPY INTO",
       "Redshift Spectrum"
+    ],
+    "cardPoints": [
+      "Migrated 500+ Oracle tables and 100+ views into Snowflake.",
+      "Built AWS DMS and S3 ingestion workflows with COPY INTO; performed data reconciliation."
     ]
   },
   {
@@ -139,6 +143,10 @@
       "Snowpipe",
       "Streams & Tasks",
       "SCD Type 2"
+    ],
+    "cardPoints": [
+      "Modernized multi-source healthcare pipelines with Azure Data Factory and ADLS Gen2.",
+      "Implemented Snowflake Bronze-to-Silver processing using Snowpipe, Streams, Tasks and SCD Type 2."
     ]
   },
   {
@@ -198,6 +206,10 @@
       "ADLS",
       "Databricks",
       "Data Validation"
+    ],
+    "cardPoints": [
+      "Supported the Bullseye-to-DART platform transition and workflow analysis.",
+      "Reviewed source-to-target dependencies and assisted data validation across retail workflows."
     ]
   },
   {
@@ -270,6 +282,10 @@
       "Databricks",
       "Dimensional Modelling",
       "SCD Type 2"
+    ],
+    "cardPoints": [
+      "Worked with large-scale retail transaction models, including an 80B+ row fact table.",
+      "Explored SCD Type 2 dimensions and Snowflake clustering for query performance."
     ]
   }
 ]
