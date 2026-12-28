@@ -169,20 +169,20 @@ function showProjects(projects) {
 
           <div class="content">
 
-            <h3>${title}</h3>
-
-            <ul class="highlights">
-              ${highlights.map(h => `<li>✔ ${h}</li>`).join("")}
-            </ul>
-
-            <div class="tech">
-              ${tech.map(t => `<span>${t}</span>`).join("")}
+            <div class="project-card-copy">
+              <h3>${title}</h3>
+              <p class="card-summary">${project.cardSummary || ""}</p>
             </div>
 
-            <!-- 🔥 BUTTON -->
-            <button class="view-btn" data-index="${index}">
-              View Details →
-            </button>
+            <div class="project-card-actions">
+              <div class="tech">
+                ${(Array.isArray(project.cardTech) ? project.cardTech : tech).map(t => `<span>${t}</span>`).join("")}
+              </div>
+
+              <button class="view-btn" data-index="${index}">
+                View Details →
+              </button>
+            </div>
 
           </div>
         </div>
