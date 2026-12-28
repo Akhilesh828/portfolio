@@ -152,7 +152,7 @@ function showProjects(projects) {
 
       const title = project.title || "Project";
       const highlights = Array.isArray(project.highlights)
-        ? project.highlights.filter(item => typeof item === "string").slice(0, 2)
+        ? project.highlights.filter(item => typeof item === "string").slice(0, 4)
         : [];
       const tech = Array.isArray(project.tech)
         ? project.tech.filter(item => typeof item === "string")
@@ -172,7 +172,7 @@ function showProjects(projects) {
             <div class="project-card-copy">
               <h3>${title}</h3>
               <ul class="highlights project-card-points" aria-label="Project highlights">
-                ${(Array.isArray(project.cardPoints) ? project.cardPoints : highlights).slice(0, 2).map(point => `<li>${point}</li>`).join("")}
+                ${(Array.isArray(project.cardPoints) ? project.cardPoints : highlights).slice(0, 4).map(point => `<li>${point}</li>`).join("")}
               </ul>
             </div>
 
