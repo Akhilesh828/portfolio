@@ -8005,3 +8005,17 @@ body:not(.dark) .home .image img:hover {
     display: none;
   }
 }
+
+/* ABOUT — KEEP THE PORTRAIT IN VIEW WHILE DESKTOP CONTENT SCROLLS
+   The row remains the sticky boundary; mobile/tablet behaviour is unchanged. */
+@media (min-width: 993px) {
+  .about .row {
+    overflow: clip;
+  }
+
+  .about .image {
+    position: sticky;
+    top: 10rem;
+    align-self: flex-start;
+  }
+}
