@@ -7825,3 +7825,10 @@ body.dark .experience .content .desc>p.experience-duration{border-color:rgba(0,2
 body.dark .experience .exp-block::before{background:linear-gradient(to bottom,rgba(255,155,69,.9),rgba(0,234,255,.85));opacity:.82}
 @media(max-width:768px){.experience .timeline::after{left:14px;transform:none}.experience .container::after{left:0!important;right:auto!important;top:18px;width:28px;height:28px}.experience .container{padding-left:4.6rem}.experience .left::before,.experience .right::before{left:2.9rem;right:auto;border:9px solid transparent;border-right-color:rgba(249,115,22,.65);border-left-color:transparent}body.dark .experience .left::before,body.dark .experience .right::before{border-right-color:rgba(0,234,255,.68);border-left-color:transparent}.experience .content .tech-stack{gap:.45rem}}
 @media(prefers-reduced-motion:reduce){.experience .container::after,.experience .experience-tech{transition:none}}
+
+
+/* Remove the duplicate default date glyph; keep the colored calendar icon in the markup. */
+.experience .content .desc > p.experience-duration::before {
+  content: none !important;
+  display: none !important;
+}
