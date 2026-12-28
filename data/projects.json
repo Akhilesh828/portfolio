@@ -1,7 +1,7 @@
 [
   {
     "id": "oracle-snowflake",
-    "title": "Enterprise Oracle-to-Snowflake Migration",
+    "title": "HLDS Migration",
     "desc": "Migrated data from legacy Oracle systems to Snowflake for an enterprise healthcare programme. The work focused on reliable bulk ingestion, data validation, reconciliation, and resolving complex source-data formatting issues.",
     "highlights": [
       "Migrated 500+ Oracle tables and 100+ views into Snowflake",
@@ -55,11 +55,20 @@
       "snowflake",
       "aws",
       "etl"
+    ],
+    "cardSummary": "Oracle-to-Snowflake migration focused on enterprise data ingestion, validation and reconciliation.",
+    "cardTech": [
+      "Oracle SQL",
+      "AWS DMS",
+      "Amazon S3",
+      "Snowflake",
+      "COPY INTO",
+      "Redshift Spectrum"
     ]
   },
   {
     "id": "health-wellness-data-integration",
-    "title": "Health & Wellness (H&W) — Snowflake Platform Modernization",
+    "title": "H&W Modernization Platform",
     "desc": "Contributed to the modernization of a healthcare analytics platform from a legacy Azure Databricks, Data Vault 2.0, and Synapse architecture toward Snowflake Medallion Architecture. The platform brings pharmacy, clinical, care-management, and related healthcare data into governed analytical layers.",
     "highlights": [
       "Worked with a multi-source healthcare platform covering pharmacy (EPRN), clinical (TLC/eClinicalWorks), and care-management (AssureCare MedCompass) data domains",
@@ -121,11 +130,20 @@
       "azure",
       "snowflake",
       "etl"
+    ],
+    "cardSummary": "Modernization of a multi-source healthcare data platform using Azure and Snowflake.",
+    "cardTech": [
+      "Snowflake",
+      "Azure Data Factory",
+      "ADLS Gen2",
+      "Snowpipe",
+      "Streams & Tasks",
+      "SCD Type 2"
     ]
   },
   {
     "id": "dart-platform-migration",
-    "title": "DART Platform Migration — Bullseye to DART",
+    "title": "BDM Migration Project",
     "desc": "Worked within a retail technology environment supporting the transition from the Bullseye platform to DART. The migration connects existing platform workflows with the target DART environment; the programme is documented as ongoing.",
     "highlights": [
       "Worked in the context of the Bullseye-to-DART platform migration",
@@ -172,11 +190,19 @@
       "azure",
       "snowflake",
       "etl"
+    ],
+    "cardSummary": "Bullseye-to-DART platform transition focused on workflow dependencies and data validation.",
+    "cardTech": [
+      "SQL",
+      "Azure Data Factory",
+      "ADLS",
+      "Databricks",
+      "Data Validation"
     ]
   },
   {
     "id": "stratum-retail-analytics",
-    "title": "Stratum — Enterprise Retail & Shopper Analytics Platform",
+    "title": "Stratum Analytics Platform",
     "desc": "Worked within the Stratum retail analytics ecosystem, a Snowflake-centered platform that transforms first-party loyalty and point-of-sale data into shopper, product, store, and category insights. The platform uses large transaction fact tables, dimensional models, historized dimensions, and workload-aware query optimization to support analytics and client reporting.",
     "highlights": [
       "Worked with the Stratum data warehouse concepts supporting shopper, household, loyalty card, product, store, calendar, and transaction analytics",
@@ -235,6 +261,15 @@
       "snowflake",
       "azure",
       "etl"
+    ],
+    "cardSummary": "Retail analytics modernization supporting large-scale shopper and transaction insights.",
+    "cardTech": [
+      "Snowflake",
+      "SQL",
+      "Azure",
+      "Databricks",
+      "Dimensional Modelling",
+      "SCD Type 2"
     ]
   }
 ]
