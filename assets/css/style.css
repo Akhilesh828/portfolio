@@ -7876,3 +7876,43 @@ body:not(.dark) .home .image img:hover {
 }
 
 /* Dark-mode portrait hover remains exactly as before. */
+
+
+/* HERO PORTRAIT — ADDITIVE GRADIENT RING ON DAY-MODE HOVER */
+body:not(.dark) .home .image .profile-circle {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+body:not(.dark) .home .image .profile-circle::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(125deg,
+    #ff8a24 0%,
+    #ffad62 36%,
+    #83e4e3 70%,
+    #39cbd7 100%);
+  opacity: 0;
+  transform: scale(.985);
+  transition: opacity .38s ease, transform .38s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+body:not(.dark) .home .image .profile-circle:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.dark) .home .image .profile-circle::after {
+    transition: none;
+  }
+}
