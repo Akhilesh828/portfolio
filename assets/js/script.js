@@ -171,7 +171,9 @@ function showProjects(projects) {
 
             <div class="project-card-copy">
               <h3>${title}</h3>
-              <p class="card-summary">${project.cardSummary || ""}</p>
+              <ul class="highlights project-card-points" aria-label="Project highlights">
+                ${(Array.isArray(project.cardPoints) ? project.cardPoints : highlights).slice(0, 2).map(point => `<li>${point}</li>`).join("")}
+              </ul>
             </div>
 
             <div class="project-card-actions">
