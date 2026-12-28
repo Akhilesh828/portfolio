@@ -1029,11 +1029,10 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 /* Aqua accent in night mode */
-body.dark {
+html:has(body.dark) {
   scrollbar-color: var(--secondary) transparent;
 }
 
-body.dark html::-webkit-scrollbar-thumb,
 html:has(body.dark)::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
@@ -1044,7 +1043,6 @@ html:has(body.dark)::-webkit-scrollbar-thumb {
   background-clip: padding-box;
 }
 
-body.dark html::-webkit-scrollbar-thumb:hover,
 html:has(body.dark)::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(
     180deg,
