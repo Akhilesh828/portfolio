@@ -7852,3 +7852,19 @@ body.dark .home .content::after {
   content: none !important;
   display: none !important;
 }
+
+
+/* HERO PORTRAIT — DAY MODE ORANGE-TO-AQUA HOVER */
+body:not(.dark) .home .image img:hover {
+  background: linear-gradient(135deg,
+    #ff7b00 0%,
+    #ff9a45 42%,
+    #42d9dc 72%,
+    #00cfe8 100%);
+  box-shadow:
+    0 24px 44px rgba(255, 123, 0, .28),
+    0 28px 52px rgba(0, 207, 232, .24),
+    0 0 28px rgba(0, 207, 232, .16);
+}
+
+/* Keep the existing white portrait hover treatment in dark mode. */
