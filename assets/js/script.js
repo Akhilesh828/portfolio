@@ -1,3 +1,18 @@
+/* Escape untrusted text before inserting it into HTML templates. */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+if (window.emailjs && typeof window.emailjs.init === "function") {
+  window.emailjs.init("X4Giq9uoOBYyiTnre");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
   /* ================= MENU + OVERLAY ================= */
@@ -150,7 +165,7 @@ function showProjects(projects) {
   const projectHTML = visibleProjects
     .map((project, index) => {
 
-      const title = project.title || "Project";
+      const title = escapeHTML(project.title || "Project");
       const highlights = Array.isArray(project.highlights)
         ? project.highlights.filter(item => typeof item === "string").slice(0, 4)
         : [];
@@ -163,22 +178,22 @@ function showProjects(projects) {
 
       return `
         <div class="box tilt"
-             data-category="${categories.join(" ") || 'all'}">
+             data-category="${escapeHTML(categories.join(" ") || 'all')}">
 
-          <img src="./assets/images/projects/${project.image}.png" alt="${title}" loading="lazy" decoding="async" />
+          <img src="./assets/images/projects/${/^[a-zA-Z0-9_-]+$/.test(project.image || "") ? project.image : ""}.png" alt="${title}" loading="lazy" decoding="async" draggable="false" />
 
           <div class="content">
 
             <div class="project-card-copy">
               <h3>${title}</h3>
               <ul class="highlights project-card-points" aria-label="Project highlights">
-                ${(Array.isArray(project.cardPoints) ? project.cardPoints : highlights).slice(0, 4).map(point => `<li>${point}</li>`).join("")}
+                ${(Array.isArray(project.cardPoints) ? project.cardPoints : highlights).slice(0, 4).map(point => `<li>${escapeHTML(point)}</li>`).join("")}
               </ul>
             </div>
 
             <div class="project-card-actions">
               <div class="tech">
-                ${(Array.isArray(project.cardTech) ? project.cardTech : tech).map(t => `<span>${t}</span>`).join("")}
+                ${(Array.isArray(project.cardTech) ? project.cardTech : tech).map(t => `<span>${escapeHTML(t)}</span>`).join("")}
               </div>
 
               <button class="view-btn" data-index="${index}">
@@ -242,7 +257,7 @@ function openProjectModal(project) {
 
       <!-- 🔥 STICKY HEADER -->
       <div class="modal-header">
-        <h2 id="project-modal-title">${project.title}</h2>
+        <h2 id="project-modal-title">${escapeHTML(project.title)}</h2>
         <button type="button" class="close-btn" aria-label="Close project details">&times;</button>
       </div>
 
@@ -253,19 +268,19 @@ function openProjectModal(project) {
           <!-- ================= LEFT ================= -->
           <div class="modal-left">
 
-            <p class="modal-desc">${project.desc}</p>
+            <p class="modal-desc">${escapeHTML(project.desc)}</p>
 
             ${highlights.length ? `
               <h4>✨ Highlights</h4>
               <ul>
-                ${highlights.map(h => `<li>✔ ${h}</li>`).join("")}
+                ${highlights.map(h => `<li>✔ ${escapeHTML(h)}</li>`).join("")}
               </ul>
             ` : ""}
 
             ${project.features ? `
               <h4>🚀 Features</h4>
               <ul>
-                ${project.features.map(f => `<li>${f}</li>`).join("")}
+                ${project.features.map(f => `<li>${escapeHTML(f)}</li>`).join("")}
               </ul>
             ` : ""}
 
@@ -277,35 +292,35 @@ function openProjectModal(project) {
             ${project.impact ? `
               <h4>📊 Impact</h4>
               <p>
-                ${project.impact.scale || ""} |
-                ${project.impact.accuracy || ""} |
-                ${project.impact.volume || ""}
+                ${escapeHTML(project.impact.scale || "")} |
+                ${escapeHTML(project.impact.accuracy || "")} |
+                ${escapeHTML(project.impact.volume || "")}
               </p>
             ` : ""}
 
             ${tech.length ? `
               <h4>🛠 Tech Stack</h4>
               <div class="tech">
-                ${tech.map(t => `<span>${t}</span>`).join("")}
+                ${tech.map(t => `<span>${escapeHTML(t)}</span>`).join("")}
               </div>
             ` : ""}
 
             ${architecture ? `
               <h4>⚙️ Architecture</h4>
-              <p>${architecture}</p>
+              <p>${escapeHTML(architecture)}</p>
             ` : ""}
 
             ${project.challenges ? `
               <h4>⚠️ Challenges</h4>
               <ul>
-                ${project.challenges.map(c => `<li>${c}</li>`).join("")}
+                ${project.challenges.map(c => `<li>${escapeHTML(c)}</li>`).join("")}
               </ul>
             ` : ""}
 
             ${project.solutions ? `
               <h4>✅ Solutions</h4>
               <ul>
-                ${project.solutions.map(s => `<li>${s}</li>`).join("")}
+                ${project.solutions.map(s => `<li>${escapeHTML(s)}</li>`).join("")}
               </ul>
             ` : ""}
 
@@ -616,6 +631,7 @@ buttons.forEach(btn => {
 const form = document.getElementById("contact-form");
 const submitButton = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
+const pageLoadTime = Date.now();
 
 if (form && submitButton) {
   let isSending = false;
@@ -625,6 +641,12 @@ if (form && submitButton) {
     event.preventDefault();
 
     if (isSending) return;
+
+    const honeypot = form.querySelector('[name="company_website"]');
+    if ((honeypot && honeypot.value.trim()) || Date.now() - pageLoadTime < 2500) {
+      form.reset();
+      return;
+    }
 
     if (!window.emailjs || typeof window.emailjs.sendForm !== "function") {
       if (formStatus) {
@@ -696,9 +718,9 @@ fetch("./data/skills.json")
       const card = document.createElement("div");
       card.classList.add("stack-card");
       card.innerHTML = `
-        <h3>${skill.title || "Skills"}</h3>
+        <h3>${escapeHTML(skill.title || "Skills")}</h3>
         <div class="tags">
-          ${skill.tags.map(tag => `<span>${tag}</span>`).join("")}
+          ${skill.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}
         </div>
       `;
       return card;
@@ -734,18 +756,18 @@ fetch("./data/skills.json")
       return `
         <div class="container ${sideClass}">
           <div class="content">
-            <div class="tag"><h2>${exp.company || ""}</h2></div>
+            <div class="tag"><h2>${escapeHTML(exp.company || "")}</h2></div>
             <div class="desc">
-              <h3>${exp.role || ""}</h3>
+              <h3>${escapeHTML(exp.role || "")}</h3>
               <div class="tech-stack" aria-label="Technologies used">
-                ${tech.map(item => `<span class="experience-tech">${item}</span>`).join("")}
+                ${tech.map(item => `<span class="experience-tech">${escapeHTML(item)}</span>`).join("")}
               </div>
-              <p class="experience-duration"><i class="far fa-calendar-alt" aria-hidden="true"></i> <span>${exp.duration || ""}</span></p>
+              <p class="experience-duration"><i class="far fa-calendar-alt" aria-hidden="true"></i> <span>${escapeHTML(exp.duration || "")}</span></p>
               <div class="exp-content">
                 ${points.map(point => `
                   <div class="exp-block">
-                    <h4>${point.title || ""}</h4>
-                    <p>${point.desc || ""}</p>
+                    <h4>${escapeHTML(point.title || "")}</h4>
+                    <p>${escapeHTML(point.desc || "")}</p>
                   </div>
                 `).join("")}
               </div>
