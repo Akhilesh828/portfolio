@@ -8089,6 +8089,7 @@ body:not(.dark) .home .image img:hover {
 
 .work .box .project-card-actions .view-btn {
   margin: 0;
+  align-self: flex-end;
 }
 
 @media (max-width: 680px) {
@@ -8129,7 +8130,7 @@ body:not(.dark) .home .image img:hover {
   }
 
   .work .box .project-card-actions .view-btn {
-    align-self: flex-start;
+    align-self: flex-end;
   }
 }
 
