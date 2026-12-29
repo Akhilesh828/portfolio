@@ -139,9 +139,11 @@ document.addEventListener("DOMContentLoaded", () => {
       strings: [
         "Data Engineer",
         "Snowflake Developer",
+        "Databricks Data Engineer",
+        "Databricks Developer",
         "Azure Data Engineer",
+        "Cloud Data Engineer",
         "ETL Pipeline Builder",
-        "Data Warehousing",
         "SQL Developer"
       ],
       loop: true,
