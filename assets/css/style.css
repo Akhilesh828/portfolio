@@ -8221,3 +8221,22 @@ body.dark header.scrolled {
   backdrop-filter: blur(16px) saturate(145%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
 }
+
+
+/* Security: visually hide the contact-form honeypot used for basic bot filtering. */
+.form-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Discourage casual dragging; this does not prevent saving or screenshots. */
+img {
+  -webkit-user-drag: none;
+}
